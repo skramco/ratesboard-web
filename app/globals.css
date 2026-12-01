@@ -474,14 +474,32 @@ a:hover {
   font-weight: 700;
 }
 
+.prose h2:first-child {
+  margin-top: 0;
+}
+
 .prose p,
 .prose li {
   color: var(--slate-600);
   line-height: 1.65;
 }
 
+.prose p {
+  margin: 0 0 1rem;
+}
+
+.prose strong {
+  color: var(--navy);
+  font-weight: 700;
+}
+
 .prose ul {
+  margin: 0.75rem 0 1rem;
   padding-left: 1.25rem;
+}
+
+.prose li + li {
+  margin-top: 0.35rem;
 }
 
 .contact-card {

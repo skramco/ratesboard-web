@@ -52,8 +52,8 @@ Logo SVGs live in `public/brand/`. Favicons reference `public/brand/favicon.ico`
 | `/` | Home — product overview and capabilities |
 | `/platform` | Platform deep dive |
 | `/contact` | Request a demo (lender contact form) |
-| `/privacy` | Privacy placeholder |
-| `/terms` | Terms placeholder |
+| `/privacy` | Privacy Policy |
+| `/terms` | Terms of Use |
 
 ## Environment variables
 
