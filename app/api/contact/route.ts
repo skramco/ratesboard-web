@@ -1,0 +1,201 @@
+import { createHash } from "crypto";
+import { NextResponse } from "next/server";
+import { Resend } from "resend";
+import type { CreateEmailOptions } from "resend";
+import { CONTACT_EMAIL } from "@/lib/constants";
+import {
+  RATE_LIMIT_MESSAGE,
+  SEND_FAILURE_MESSAGE,
+  VALIDATION_MESSAGE,
+  isEmailAddress,
+  parseContactRequest,
+  type ContactSubmission,
+} from "@/lib/contact";
+import { confirmationEmail, internalEmail, subjectFragment } from "@/lib/contact-email";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+const WINDOW_MS = 15 * 60 * 1000;
+const MAX_REQUESTS = 5;
+const hits = new Map<string, number[]>();
+
+export async function POST(request: Request) {
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return respond({ ok: false, error: VALIDATION_MESSAGE }, 400);
+  }
+
+  const parsed = parseContactRequest(body);
+  if (!parsed.ok) {
+    return respond({ ok: false, error: VALIDATION_MESSAGE, fields: parsed.fields }, 400);
+  }
+
+  if (parsed.honeypot) {
+    return respond({ ok: true });
+  }
+
+  const ip = clientIp(request);
+  if (!allowRequest(ip)) {
+    return respond({ ok: false, error: RATE_LIMIT_MESSAGE }, 429);
+  }
+
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  if (!apiKey) {
+    console.error("Contact form is missing RESEND_API_KEY");
+    return respond({ ok: false, error: SEND_FAILURE_MESSAGE }, 500);
+  }
+
+  const from = resolveFrom(process.env.CONTACT_FROM_EMAIL);
+  const to = resolveTo(process.env.CONTACT_TO_EMAIL);
+  const resend = new Resend(apiKey);
+  const submissionId = submissionKey(parsed.submission);
+
+  const internal = internalEmail(parsed.submission);
+  const internalResult = await sendWithRetry(resend, {
+    payload: {
+      from,
+      to: [to],
+      replyTo: parsed.submission.email,
+      subject: `New Ratesboard demo request — ${subjectFragment(parsed.submission.company)}`,
+      html: internal.html,
+      text: internal.text,
+    },
+    idempotencyKey: `contact-internal/${submissionId}`,
+  });
+
+  if (internalResult.error) {
+    console.error("Contact internal email failed", internalResult.error.name ?? internalResult.error.message);
+    return respond({ ok: false, error: SEND_FAILURE_MESSAGE }, 500);
+  }
+
+  const confirmation = confirmationEmail(parsed.submission);
+  const confirmationResult = await sendWithRetry(resend, {
+    payload: {
+      from,
+      to: [parsed.submission.email],
+      subject: "We received your Ratesboard request",
+      html: confirmation.html,
+      text: confirmation.text,
+    },
+    idempotencyKey: `contact-confirm/${submissionId}`,
+  });
+
+  if (confirmationResult.error) {
+    console.error(
+      "Contact confirmation email failed",
+      confirmationResult.error.name ?? confirmationResult.error.message,
+    );
+    return respond({ ok: false, error: SEND_FAILURE_MESSAGE }, 500);
+  }
+
+  return respond({ ok: true });
+}
+
+function respond(body: unknown, status = 200) {
+  return NextResponse.json(body, {
+    status,
+    headers: { "Cache-Control": "no-store" },
+  });
+}
+
+function clientIp(request: Request): string {
+  const netlifyIp = request.headers.get("x-nf-client-connection-ip")?.trim();
+  if (netlifyIp) return netlifyIp.slice(0, 128);
+  const forwarded = request.headers.get("x-forwarded-for");
+  if (forwarded) {
+    const first = forwarded.split(",")[0]?.trim();
+    if (first) return first.slice(0, 128);
+  }
+  return "unknown";
+}
+
+function allowRequest(ip: string): boolean {
+  const now = Date.now();
+  const recent = (hits.get(ip) ?? []).filter((timestamp) => now - timestamp < WINDOW_MS);
+  if (recent.length >= MAX_REQUESTS) {
+    hits.set(ip, recent);
+    return false;
+  }
+  recent.push(now);
+  hits.set(ip, recent);
+  if (hits.size > 5000) {
+    for (const [key, stamps] of hits) {
+      if (stamps.every((timestamp) => now - timestamp >= WINDOW_MS)) hits.delete(key);
+    }
+  }
+  return true;
+}
+
+function resolveFrom(value: string | undefined): string {
+  const fallback = `Ratesboard <${CONTACT_EMAIL}>`;
+  const trimmed = value?.trim() ?? "";
+  if (!trimmed) return fallback;
+  if (/[\r\n]/.test(trimmed)) {
+    console.error("CONTACT_FROM_EMAIL is invalid; using the default from address");
+    return fallback;
+  }
+  const named = trimmed.match(/^(.*)<([^<>]+)>\s*$/);
+  const email = (named ? named[2] : trimmed).trim();
+  if (!isEmailAddress(email)) {
+    console.error("CONTACT_FROM_EMAIL is invalid; using the default from address");
+    return fallback;
+  }
+  if (named) {
+    const name = named[1].trim().replace(/^"|"$/g, "");
+    return name ? `${name} <${email}>` : `Ratesboard <${email}>`;
+  }
+  return `Ratesboard <${email}>`;
+}
+
+function resolveTo(value: string | undefined): string {
+  const trimmed = value?.trim() ?? "";
+  if (trimmed && !/[\r\n]/.test(trimmed) && isEmailAddress(trimmed)) return trimmed;
+  if (trimmed) console.error("CONTACT_TO_EMAIL is invalid; using the default recipient");
+  return CONTACT_EMAIL;
+}
+
+function submissionKey(submission: ContactSubmission): string {
+  return createHash("sha256").update(JSON.stringify(submission)).digest("hex").slice(0, 40);
+}
+
+type SendError = { message: string; name?: string; statusCode?: number | null };
+
+async function sendWithRetry(
+  resend: Resend,
+  input: { payload: CreateEmailOptions; idempotencyKey: string },
+): Promise<{ error?: SendError }> {
+  let lastError: SendError | undefined;
+  const maxAttempts = 3;
+  for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+    try {
+      const { error } = await resend.emails.send(input.payload, {
+        idempotencyKey: input.idempotencyKey,
+      });
+      if (!error) return {};
+      lastError = error;
+      const status = error.statusCode ?? 0;
+      const doNotRetry =
+        error.name === "validation_error" ||
+        error.name === "invalid_idempotent_request" ||
+        error.name === "invalid_idempotency_key" ||
+        error.name === "missing_api_key" ||
+        error.name === "invalid_api_key" ||
+        error.name === "restricted_api_key" ||
+        error.name === "invalid_from_address" ||
+        error.name === "monthly_quota_exceeded" ||
+        error.name === "daily_quota_exceeded";
+      const retryable =
+        error.name === "concurrent_idempotent_requests" ||
+        (!doNotRetry && (status === 429 || status >= 500));
+      if (!retryable || attempt === maxAttempts - 1) return { error };
+    } catch (error) {
+      lastError = { message: error instanceof Error ? error.name : "Error" };
+      if (attempt === maxAttempts - 1) return { error: lastError };
+    }
+    await new Promise((resolve) => setTimeout(resolve, 1000 * 2 ** attempt));
+  }
+  return { error: lastError ?? { message: "Error" } };
+}
