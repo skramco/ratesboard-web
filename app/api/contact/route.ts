@@ -11,7 +11,7 @@ import {
   parseContactRequest,
   type ContactSubmission,
 } from "@/lib/contact";
-import { confirmationEmail, internalEmail, subjectFragment } from "@/lib/contact-email";
+import { CONFIRMATION_SUBJECT, confirmationEmail, internalEmail, internalSubject } from "@/lib/contact-email";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -59,7 +59,7 @@ export async function POST(request: Request) {
       from,
       to: [to],
       replyTo: parsed.submission.email,
-      subject: `New Ratesboard demo request — ${subjectFragment(parsed.submission.company)}`,
+      subject: internalSubject(parsed.submission.company),
       html: internal.html,
       text: internal.text,
     },
@@ -76,7 +76,7 @@ export async function POST(request: Request) {
     payload: {
       from,
       to: [parsed.submission.email],
-      subject: "We received your Ratesboard request",
+      subject: CONFIRMATION_SUBJECT,
       html: confirmation.html,
       text: confirmation.text,
     },

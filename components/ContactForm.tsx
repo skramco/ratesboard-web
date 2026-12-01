@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import {
   CHANNELS,
@@ -356,9 +357,21 @@ export function ContactForm() {
         </p>
       ) : null}
 
-      <button className="btn btn--primary" type="submit" disabled={submitting}>
-        {submitting ? "Sending…" : "Request a demo"}
-      </button>
+      <div>
+        <button className="btn btn--primary" type="submit" disabled={submitting}>
+          {submitting ? "Sending…" : "Request a demo"}
+        </button>
+        <p className="contact-disclaimer">
+          We use the details you enter here only to respond to your request and send you a
+          confirmation, we do not sell or share them, and we keep them for about 24 months; please
+          do not include borrower or other sensitive personal information. See our{" "}
+          <Link href="/privacy">Privacy Policy</Link>.
+        </p>
+        <p className="contact-disclaimer">
+          Please don&apos;t include borrower SSNs, loan numbers, or other consumer loan data in
+          your message.
+        </p>
+      </div>
     </form>
   );
 }

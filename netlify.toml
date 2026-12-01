@@ -7,3 +7,9 @@
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"
+
+# Email clients request this wordmark by URL. Cache it as a static asset.
+[[headers]]
+  for = "/email/ratesboard-wordmark-white-2x.png"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
