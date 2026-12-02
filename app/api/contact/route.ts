@@ -67,7 +67,7 @@ export async function POST(request: Request) {
   });
 
   if (internalResult.error) {
-    console.error("Contact internal email failed", internalResult.error.name ?? internalResult.error.message);
+    console.error("Contact internal email failed", describeSendError(internalResult.error));
     return respond({ ok: false, error: SEND_FAILURE_MESSAGE }, 500);
   }
 
@@ -84,10 +84,7 @@ export async function POST(request: Request) {
   });
 
   if (confirmationResult.error) {
-    console.error(
-      "Contact confirmation email failed",
-      confirmationResult.error.name ?? confirmationResult.error.message,
-    );
+    console.error("Contact confirmation email failed", describeSendError(confirmationResult.error));
     return respond({ ok: false, error: SEND_FAILURE_MESSAGE }, 500);
   }
 
@@ -163,6 +160,14 @@ function submissionKey(submission: ContactSubmission): string {
 
 type SendError = { message: string; name?: string; statusCode?: number | null };
 
+// Resend error messages describe the request (domain, key, quota), not the
+// lender, so they are safe to log and are what's needed to diagnose a failure.
+function describeSendError(error: SendError): string {
+  const status = error.statusCode ? ` (${error.statusCode})` : "";
+  const name = error.name ?? "error";
+  return `${name}${status}: ${error.message}`.slice(0, 500);
+}
+
 async function sendWithRetry(
   resend: Resend,
   input: { payload: CreateEmailOptions; idempotencyKey: string },
@@ -192,7 +197,10 @@ async function sendWithRetry(
         (!doNotRetry && (status === 429 || status >= 500));
       if (!retryable || attempt === maxAttempts - 1) return { error };
     } catch (error) {
-      lastError = { message: error instanceof Error ? error.name : "Error" };
+      lastError =
+        error instanceof Error
+          ? { name: error.name, message: error.message }
+          : { message: "Unknown error" };
       if (attempt === maxAttempts - 1) return { error: lastError };
     }
     await new Promise((resolve) => setTimeout(resolve, 1000 * 2 ** attempt));
