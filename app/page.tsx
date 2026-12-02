@@ -1,132 +1,239 @@
 import Link from "next/link";
-import { RateDashboardIllustration } from "@/components/RateDashboardIllustration";
-import { CONTACT_EMAIL } from "@/lib/constants";
+import { ProductShot } from "@/components/ProductShot";
+import { RateSheetWorkbenchPreview } from "@/components/RateSheetWorkbenchPreview";
+import {
+  ADDON_BP,
+  BASE_BP,
+  MONTHLY_PRICE_CAP,
+  formatBasisPoints,
+  formatUsd,
+} from "@/lib/pricing";
+import { SHOTS } from "@/lib/product-shots";
 
-const capabilities = [
+const loanSteps = [
   {
-    title: "Rate-sheet ingestion",
-    body: "Import investor and internal sheets with versioning, effective dates, and channel-specific overlays — one source of truth for pricing.",
+    label: "Price",
+    title: "Every rate, every investor",
+    body: "Enter the loan once. See each product's rate ladder with closest to par, points, cost or credit, and P&I.",
+    shot: SHOTS.rateLadder,
   },
   {
-    title: "Eligibility & LLPAs",
-    body: "Encode credit, LTV, occupancy, and product rules. Apply adjustments consistently so every quote reflects the same policy.",
+    label: "Review",
+    title: "Save, float or lock",
+    body: "Check the loan, the price breakdown and LO comp, then save the scenario, assign and float it, or request the lock.",
+    shot: SHOTS.reviewAndLock,
   },
   {
-    title: "Retail & wholesale",
-    body: "Run retail and wholesale channels from one engine, with broker compensation and tiering handled in line with your program rules.",
+    label: "Confirm",
+    title: "A confirmation for every lock",
+    body: "Rate, price, expiration, rate sheet and every adjustment, ready to print or email.",
+    shot: SHOTS.lockConfirmation,
   },
   {
-    title: "Lock desk workflows",
-    body: "Route lock requests, confirmations, and exceptions through desks configured for your capital markets and secondary processes.",
-  },
-  {
-    title: "Margin visibility",
-    body: "Profitability and margin views stay with the lock desk and capital markets — not exposed on the loan officer or broker side.",
-  },
-  {
-    title: "Audit trail",
-    body: "Every price, adjustment, and lock decision is recorded for compliance, secondary, and post-close review.",
-  },
-  {
-    title: "LOS & portal APIs",
-    body: "Integrate with your loan origination system or borrower portal so pricing matches everywhere you quote.",
-  },
-  {
-    title: "AI-ready platform",
-    body: "Built for automation and intelligent workflows as part of the same product family as Owen AI — ready when your roadmap is.",
+    label: "Track",
+    title: "One pipeline",
+    body: "Saved scenarios, floating loans and locks in one list, each one a click from its confirmation.",
+    shot: SHOTS.pipeline,
   },
 ];
 
-const audiences = [
-  "Capital markets & secondary",
-  "Lock desks",
-  "Wholesale lending",
-  "Retail lending",
+const lockPolicyAreas = [
+  "Floats",
+  "Initial locks",
+  "Reprice",
+  "Relock",
+  "Extensions",
+  "Program change",
+  "Float downs",
+  "Overnight",
+  "Price exceptions",
+  "Desk operations",
 ];
+
+const fullAddOnBp = BASE_BP + ADDON_BP * 2;
 
 export default function HomePage() {
   return (
     <>
-      <section className="hero">
-        <div className="container hero__grid">
-          <div>
-            <span className="hero__eyebrow">Enterprise mortgage pricing</span>
-            <h1>Fast, accurate, consistent pricing across every screen and channel</h1>
-            <p className="hero__lead">
-              Ratesboard is an enterprise-grade mortgage pricing engine (PPE) for lenders, brokers,
-              and lock desks. One engine for rate sheets, rules, channels, and locks — so your
-              teams quote with confidence.
+      <section className="home-hero">
+        <div className="container home-hero__copy">
+          <span className="hero__eyebrow">Mortgage pricing engine</span>
+          <h1>Price every loan across your investors. Lock it with one review.</h1>
+          <p className="hero__lead">
+            Ratesboard prices each eligible product against every investor you sell to, shows the full
+            rate ladder, and takes the loan from quote to lock request to confirmation. Your lock desk
+            sees the margin. Your loan officers never do.
+          </p>
+          <div className="hero__actions">
+            <Link href="/contact" className="btn btn--primary">
+              Request a demo
+            </Link>
+            <Link href="/pricing" className="btn btn--secondary">
+              Start free for 30 days
+            </Link>
+          </div>
+          <ul className="home-hero__proof" aria-label="Pricing at a glance">
+            <li>
+              <strong>{formatBasisPoints(BASE_BP)}</strong> of locked volume
+            </li>
+            <li>
+              <strong>Billed once</strong> per loan
+            </li>
+            <li>
+              <strong>Unlimited</strong> users, investors and products
+            </li>
+          </ul>
+        </div>
+        <div className="container">
+          <ProductShot
+            shot={SHOTS.priceALoanQuote}
+            priority
+            sizes="(min-width: 1152px) 1088px, 100vw"
+            className="product-shot--hero"
+          />
+        </div>
+      </section>
+
+      <section className="section section--muted" id="product">
+        <div className="container">
+          <p className="section__eyebrow">From price to lock</p>
+          <h2>Follow one loan through Ratesboard</h2>
+          <ol className="loan-steps">
+            {loanSteps.map((step, index) => (
+              <li key={step.label} className="loan-step">
+                <span className="loan-step__label">
+                  {index + 1} · {step.label}
+                </span>
+                <ProductShot
+                  shot={step.shot}
+                  sizes="(min-width: 1024px) 260px, (min-width: 640px) 50vw, 100vw"
+                  className="product-shot--thumb"
+                />
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="section section--navy" id="lock-desk">
+        <div className="container split">
+          <div className="split__copy">
+            <p className="section__eyebrow">For the lock desk</p>
+            <h2>See both sides of every lock before you approve it</h2>
+            <p className="section__intro">
+              The loan officer&apos;s price on the left, the investor&apos;s sell price on the right, and
+              the margin you set against the margin you will make. Concessions, pickups, hedge cost
+              and LLPAs not passed through are each a line.
             </p>
-            <div className="hero__actions">
-              <Link href="/contact" className="btn btn--primary">
-                Request a demo
-              </Link>
-              <a href={`mailto:${CONTACT_EMAIL}`} className="btn btn--secondary">
-                Talk to us
-              </a>
+            <ul className="check-list">
+              <li>Queue by Needs action, Concessions, Off set margin and Expiring</li>
+              <li>Approval levels, so a concession goes to the right person</li>
+              <li>Desk notes and a full audit of every decision</li>
+              <li>Margin stays on the desk. Loan officer screens never show it.</li>
+            </ul>
+          </div>
+          <ProductShot shot={SHOTS.lockDeskDetail} className="product-shot--on-navy" />
+        </div>
+      </section>
+
+      <section className="section" id="lock-policy">
+        <div className="container split split--media-first">
+          <ProductShot shot={SHOTS.lockPolicyOvernight} />
+          <div className="split__copy">
+            <p className="section__eyebrow">Lock policy</p>
+            <h2>Write your lock rules once, by channel</h2>
+            <p className="section__intro">
+              Set a company default, then add scoped versions for the loans that need something
+              different. Changes go into a draft and go live when you publish them.
+            </p>
+            <div className="pill-row pill-row--tight">
+              {lockPolicyAreas.map((area) => (
+                <span key={area} className="pill">
+                  {area}
+                </span>
+              ))}
             </div>
-            <p className="hero__note">
-              Built by a team with 30+ years of mortgage industry and mortgage technology experience.
+            <p className="split__note">
+              Retail, Wholesale and Non-delegated correspondent each get their own settings.
             </p>
           </div>
-          <RateDashboardIllustration />
         </div>
       </section>
 
-      <section className="section section--muted" id="capabilities">
-        <div className="container">
-          <p className="section__eyebrow">Capabilities</p>
-          <h2>Everything your pricing stack needs in one platform</h2>
-          <p className="section__intro">
-            From sheet ingestion through lock confirmation, Ratesboard keeps pricing aligned across
-            retail, wholesale, and desk workflows — without pushing margin data to the wrong audience.
-          </p>
-          <div className="feature-grid feature-grid--3">
-            {capabilities.map((item) => (
-              <article key={item.title} className="feature-card">
-                <h3>{item.title}</h3>
-                <p>{item.body}</p>
-              </article>
-            ))}
+      <section className="section section--muted" id="website-rates">
+        <div className="container split">
+          <div className="split__copy">
+            <p className="section__eyebrow">Rates on your website</p>
+            <h2>Put live pricing on your own site, in your brand</h2>
+            <p className="section__intro">
+              Choose your colors, font, logo and the button that sends a borrower on. Paste one embed
+              code. Borrowers see rate, points, cost and payment, never investors or margins.
+            </p>
+            <ul className="check-list">
+              <li>Sizes itself to your page</li>
+              <li>Same engine and rate sheets as your loan officers</li>
+              <li>&quot;Apply now&quot; goes wherever you choose</li>
+            </ul>
           </div>
-          <div className="pill-row">
-            {audiences.map((label) => (
-              <span key={label} className="pill">
-                {label}
-              </span>
-            ))}
+          <ProductShot shot={SHOTS.embedDesktop} />
+        </div>
+      </section>
+
+      <section className="section" id="rate-sheets">
+        <div className="container split split--media-first">
+          <RateSheetWorkbenchPreview />
+          <div className="split__copy">
+            <p className="section__eyebrow">Rate sheets</p>
+            <h2>An assistant reads your investors&apos; sheets. You confirm each step.</h2>
+            <p className="section__intro">
+              Upload an investor&apos;s rate sheet. The assistant finds every rate table and adjustment
+              as printed, links them to products, and asks when something is unclear. Nothing
+              publishes until you confirm it.
+            </p>
+            <ul className="check-list check-list--light">
+              <li>Spreadsheets and PDFs</li>
+              <li>Each step saved, so you can stop and come back</li>
+              <li>Drafts, releases and test environments before production</li>
+            </ul>
           </div>
         </div>
       </section>
 
-      <section className="section">
+      <section className="section section--muted" id="pricing">
         <div className="container">
-          <p className="section__eyebrow">Why Ratesboard</p>
-          <h2>Designed for lenders who cannot afford pricing drift</h2>
-          <p className="section__intro">
-            When rate sheets, LLPAs, and channel rules live in different places, quotes diverge.
-            Ratesboard centralizes the logic so the number on the lock desk matches the broker portal
-            and the retail LO screen.
-          </p>
-          <div className="feature-grid">
-            <article className="feature-card">
-              <h3>Consistent by design</h3>
+          <p className="section__eyebrow">Pricing</p>
+          <h2>Pay for locks, not seats</h2>
+          <div className="price-strip">
+            <div className="price-strip__item">
+              <span>Starter</span>
+              <strong>$0</strong>
+              <p>Free for 30 days with 1 investor and 5 products.</p>
+            </div>
+            <div className="price-strip__item">
+              <span>Platform</span>
+              <strong>{formatBasisPoints(BASE_BP)}</strong>
+              <p>Of locked volume. Unlimited users, investors and products.</p>
+            </div>
+            <div className="price-strip__item">
+              <span>Add-ons</span>
+              <strong>+{formatBasisPoints(ADDON_BP)}</strong>
               <p>
-                Single rule sets and sheet versions propagate to every integration point — reducing
-                rework and disputes between channels.
+                Each for API access and LOS integrations. With both, {formatBasisPoints(fullAddOnBp)}.
               </p>
-            </article>
-            <article className="feature-card">
-              <h3>Desk-grade controls</h3>
+            </div>
+            <div className="price-strip__item">
+              <span>Billing</span>
+              <strong>Once</strong>
               <p>
-                Separate what loan officers and brokers see from what capital markets needs for
-                margin, profitability, and hedge alignment.
+                Per loan, on the initial lock. Capped at {formatUsd(MONTHLY_PRICE_CAP)} a month.
               </p>
-            </article>
+            </div>
           </div>
-          <p style={{ marginTop: "2rem" }}>
-            <Link href="/platform" className="btn btn--secondary">
-              Explore the platform
+          <p className="price-strip__actions">
+            <Link href="/pricing" className="btn btn--primary">
+              See the calculator
             </Link>
           </p>
         </div>
@@ -134,18 +241,18 @@ export default function HomePage() {
 
       <section className="section section--navy">
         <div className="container cta-band">
-          <h2>See Ratesboard on your programs</h2>
+          <h2>See your own investors priced in Ratesboard</h2>
           <p>
-            Walk through sheet ingestion, channel rules, and lock workflows with our team — tailored
-            to how your shop prices today.
+            Send us one rate sheet. We&apos;ll load it and walk your team through price, review and lock
+            on your products.
           </p>
           <div className="cta-band__actions">
             <Link href="/contact" className="btn btn--primary">
               Request a demo
             </Link>
-            <a href={`mailto:${CONTACT_EMAIL}`} className="btn btn--ghost-light">
-              Talk to us
-            </a>
+            <Link href="/pricing" className="btn btn--ghost-light">
+              Start free
+            </Link>
           </div>
         </div>
       </section>
