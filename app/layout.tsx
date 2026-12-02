@@ -11,13 +11,27 @@ const plusJakarta = localFont({
   variable: "--font-sans",
 });
 
+const plexMono = localFont({
+  src: [
+    { path: "./fonts/ibm-plex-mono-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/ibm-plex-mono-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/ibm-plex-mono-600.woff2", weight: "600", style: "normal" },
+  ],
+  display: "swap",
+  variable: "--font-mono",
+});
+
+const SITE_DESCRIPTION =
+  "Mortgage pricing engine and lock desk. Every basis point visible in the final price, AI scenario pricing, and a public price from 0.5 bp of locked volume.";
+
 export const metadata: Metadata = {
+  // Without a base URL, Next.js builds the share image URL from localhost.
+  metadataBase: new URL("https://ratesboard.com"),
   title: {
-    default: "Ratesboard — Enterprise mortgage pricing engine",
+    default: "Ratesboard | Mortgage pricing engine and lock desk",
     template: "%s · Ratesboard",
   },
-  description:
-    "Enterprise-grade mortgage pricing (PPE) for lenders, brokers, and lock desks. Fast, accurate, consistent pricing across every screen and channel.",
+  description: SITE_DESCRIPTION,
   icons: {
     icon: [
       { url: "/brand/favicon.ico" },
@@ -29,6 +43,12 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "Ratesboard",
+    title: "Ratesboard | The pricing engine that shows its work",
+    description:
+      "Every basis point visible in the final price. Public pricing from 0.5 bp of locked volume.",
     images: [
       {
         url: "/brand/ratesboard-og.png",
@@ -38,12 +58,19 @@ export const metadata: Metadata = {
       },
     ],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Ratesboard | The pricing engine that shows its work",
+    description:
+      "Every basis point visible in the final price. Public pricing from 0.5 bp of locked volume.",
+    images: ["/brand/ratesboard-og.png"],
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={`${plusJakarta.variable} ${plusJakarta.className}`}>
+      <body className={`${plusJakarta.variable} ${plexMono.variable} ${plusJakarta.className}`}>
         <SiteHeader />
         <main>{children}</main>
         <SiteFooter />

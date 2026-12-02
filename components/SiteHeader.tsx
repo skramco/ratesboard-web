@@ -37,6 +37,9 @@ export function SiteHeader() {
         </nav>
 
         <div className="site-header__actions">
+          <Link href="/contact" className="site-header__start">
+            Start free
+          </Link>
           <Link href="/contact" className="btn btn--primary btn--sm">
             Request a demo
           </Link>
@@ -63,7 +66,14 @@ export function SiteHeader() {
           ))}
           <Link
             href="/contact"
-            className="btn btn--primary mobile-nav__cta"
+            className="btn btn--secondary mobile-nav__cta"
+            onClick={() => setMenuOpen(false)}
+          >
+            Start free for 30 days
+          </Link>
+          <Link
+            href="/contact"
+            className="btn btn--primary"
             onClick={() => setMenuOpen(false)}
           >
             Request a demo
