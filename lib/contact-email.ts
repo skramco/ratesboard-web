@@ -121,7 +121,7 @@ const LENDER_CONFIRMATION_HTML = `<!DOCTYPE html>
             <td class="hdr px" bgcolor="#031E48" align="left" style="padding:28px 32px;background-color:#031E48;">
               <a href="{{site_url}}" target="_blank" style="text-decoration:none;">
                 <!-- TO BE HOSTED by the build team at the URL below (see SPEC.md). Alt text is styled as a text wordmark if images are blocked. -->
-                <img class="logo" src="https://ratesboard.com/email/ratesboard-wordmark-white-2x.png" width="240" height="38" alt="Ratesboard" style="display:block;width:240px;height:38px;border:0;font-family:'Plus Jakarta Sans', Arial, Helvetica, sans-serif;font-size:26px;line-height:38px;font-weight:800;letter-spacing:-0.02em;color:#FFFFFF;">
+                <img class="logo" src="cid:ratesboard-logo" width="240" height="38" alt="Ratesboard" style="display:block;width:240px;height:38px;border:0;font-family:'Plus Jakarta Sans', Arial, Helvetica, sans-serif;font-size:26px;line-height:38px;font-weight:800;letter-spacing:-0.02em;color:#FFFFFF;">
               </a>
             </td>
           </tr>
@@ -297,7 +297,7 @@ const INTERNAL_NOTIFICATION_HTML = `<!DOCTYPE html>
             <td class="hdr px" bgcolor="#031E48" align="left" style="padding:28px 32px;background-color:#031E48;">
               <a href="{{site_url}}" target="_blank" style="text-decoration:none;">
                 <!-- TO BE HOSTED by the build team at the URL below (see SPEC.md). Alt text is styled as a text wordmark if images are blocked. -->
-                <img class="logo" src="https://ratesboard.com/email/ratesboard-wordmark-white-2x.png" width="240" height="38" alt="Ratesboard" style="display:block;width:240px;height:38px;border:0;font-family:'Plus Jakarta Sans', Arial, Helvetica, sans-serif;font-size:26px;line-height:38px;font-weight:800;letter-spacing:-0.02em;color:#FFFFFF;">
+                <img class="logo" src="cid:ratesboard-logo" width="240" height="38" alt="Ratesboard" style="display:block;width:240px;height:38px;border:0;font-family:'Plus Jakarta Sans', Arial, Helvetica, sans-serif;font-size:26px;line-height:38px;font-weight:800;letter-spacing:-0.02em;color:#FFFFFF;">
               </a>
             </td>
           </tr>
