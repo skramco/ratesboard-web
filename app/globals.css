@@ -2422,3 +2422,196 @@ a:hover {
     padding-inline: 0.5rem;
   }
 }
+
+/* Capital markets band on the home page */
+.home-cm__grid {
+  display: grid;
+  gap: 1px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 0.625rem;
+}
+
+@media (min-width: 640px) {
+  .home-cm__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-cm__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.home-cm__grid article {
+  padding: 1.35rem;
+  background: var(--navy);
+}
+
+.home-cm__grid h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.0625rem;
+}
+
+.home-cm__grid p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.home-cm__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+@media (max-width: 639px) {
+  .home-cm__actions {
+    justify-content: flex-start;
+  }
+}
+
+/* Lock desk and lock policy pages */
+.product-shot--plain {
+  margin-bottom: 0;
+}
+
+.value-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .value-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .value-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .value-grid--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .value-grid--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.value-card {
+  padding: 1.4rem;
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-top: 3px solid var(--blue);
+  border-radius: 0.625rem;
+}
+
+.value-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.value-card p {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--slate-600);
+}
+
+.trigger-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .trigger-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.trigger-list li {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.9rem 1.1rem 0.9rem 2.4rem;
+  position: relative;
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: 0.5rem;
+}
+
+.trigger-list li::before {
+  content: "";
+  position: absolute;
+  left: 1rem;
+  top: 1.25rem;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: #f0a400;
+}
+
+.trigger-list span {
+  font-size: 0.875rem;
+  color: var(--slate-600);
+}
+
+.ledger__check--warn {
+  color: var(--amber-ink);
+  background: var(--amber-bg);
+}
+
+.policy-versions {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.policy-version {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--slate-200);
+  border-radius: 0.5rem;
+}
+
+.policy-version + .policy-version {
+  margin-left: 1rem;
+  border-left: 3px solid var(--blue);
+}
+
+.policy-version__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+  font-size: 0.9rem;
+}
+
+.policy-version dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.3rem 1rem;
+  margin: 0;
+  font-size: 0.84rem;
+}
+
+.policy-version dt {
+  color: var(--slate-600);
+}
+
+.policy-version dd {
+  margin: 0;
+  text-align: right;
+}
+
+.pill-row--center {
+  justify-content: center;
+  margin-top: 0;
+}

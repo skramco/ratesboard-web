@@ -44,6 +44,25 @@ const heroBreakdown = [
   { label: "State, margin and concession", price: `${MINUS}0.675`, sign: -1 },
 ];
 
+const capitalMarkets = [
+  {
+    title: "No leaked basis points",
+    body: "Every lock shows target margin, actual margin and the gap, with concessions and absorbed LLPAs counted as cost, before anyone approves.",
+  },
+  {
+    title: "Margin protected automatically",
+    body: "Locks that run short of target, follow a market move or hit an investor on hold stop for review. Clean locks go straight through.",
+  },
+  {
+    title: "Concessions that pay for themselves",
+    body: "Exceptions climb your organization with bp and dollar limits. Approvers can counter instead of saying yes to the full ask.",
+  },
+  {
+    title: "Price sharper where it wins",
+    body: "Tighten margin by channel, branch, product or loan officer where you compete, and hold it everywhere else.",
+  },
+];
+
 const comparison = [
   {
     topic: "Final price",
@@ -69,6 +88,11 @@ const comparison = [
     topic: "Guidelines",
     typical: "PDFs in another tab",
     ours: "Searchable, with answers that cite the page",
+  },
+  {
+    topic: "Lock desk",
+    typical: "Approvals by email and a margin report the next day",
+    ours: "Margin against target on every lock, review triggers and approval chains",
   },
   {
     topic: "Cost",
@@ -156,6 +180,36 @@ export default function HomePage() {
               <span>Lines add to the price</span>
               <span>Unexplained 0.0 bp</span>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--navy home-sec home-cm">
+        <div className="container">
+          <div className="home-sec__intro">
+            <p className="section__eyebrow">For capital markets and the lock desk</p>
+            <h2>Keep every basis point you earn. Win the loans you want.</h2>
+            <p className="section__intro">
+              Ratesboard is built from the lock desk out to protect margin on every lock and price sharper where it
+              wins business. Secondary decides the margins, the triggers and who can give away what, and every lock
+              is held to it.
+            </p>
+          </div>
+          <div className="home-cm__grid">
+            {capitalMarkets.map((item) => (
+              <article key={item.title}>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </article>
+            ))}
+          </div>
+          <div className="home-cm__actions">
+            <Link href="/lock-desk" className="btn btn--primary">
+              See the lock desk
+            </Link>
+            <Link href="/lock-policy" className="btn btn--ghost-light">
+              See lock policy
+            </Link>
           </div>
         </div>
       </section>
@@ -483,14 +537,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section section--muted home-sec" id="lock-desk">
+      <section className="section section--muted home-sec" id="more">
         <div className="container">
           <div className="home-sec__intro">
             <p className="section__eyebrow">Also in Ratesboard</p>
             <h2>From the price to the lock</h2>
           </div>
           <div className="also-grid">
-            <Link href="/platform" className="also-card">
+            <Link href="/lock-desk" className="also-card">
               <ProductShot
                 shot={SHOTS.lockDeskDetail}
                 sizes="(min-width: 1024px) 340px, 100vw"
@@ -505,7 +559,7 @@ export default function HomePage() {
                 See the lock desk <span aria-hidden="true">→</span>
               </span>
             </Link>
-            <Link href="/platform" className="also-card">
+            <Link href="/lock-policy" className="also-card">
               <ProductShot
                 shot={SHOTS.lockPolicyOvernight}
                 sizes="(min-width: 1024px) 340px, 100vw"
@@ -526,7 +580,7 @@ export default function HomePage() {
               <h3>Rates on your website</h3>
               <p>Live pricing in your colors, font and logo, from one embed code.</p>
               <span className="also-card__go">
-                See the embed <span aria-hidden="true">→</span>
+                See the product <span aria-hidden="true">→</span>
               </span>
             </Link>
           </div>

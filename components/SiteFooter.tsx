@@ -20,6 +20,8 @@ export function SiteFooter() {
 
         <nav className="site-footer__links" aria-label="Footer">
           <Link href="/platform">Product</Link>
+          <Link href="/lock-desk">Lock desk</Link>
+          <Link href="/lock-policy">Lock policy</Link>
           <Link href="/pricing">Pricing</Link>
           <Link href="/contact">Contact</Link>
           <Link href="/privacy">Privacy</Link>
