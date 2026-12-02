@@ -5,9 +5,9 @@ import { CONTACT_EMAIL } from "@/lib/constants";
 import { SHOTS } from "@/lib/product-shots";
 
 export const metadata: Metadata = {
-  title: "Platform",
+  title: "Product",
   description:
-    "Ratesboard platform overview: rate-sheet ingestion, pricing rules, channels, lock desk workflows, APIs, and audit.",
+    "Ratesboard product overview: rate sheet ingestion, pricing rules, channels, lock desk workflows, APIs and audit.",
 };
 
 const pillars = [
@@ -29,7 +29,7 @@ const pillars = [
   },
   {
     title: "Protect sensitive economics",
-    body: "Margin and profitability analytics remain in desk and capital-markets roles — never surfaced in LO or broker-facing views.",
+    body: "Margin and profitability analytics stay in desk and capital markets roles. They never show in loan officer or broker views.",
   },
   {
     title: "Connect via APIs",
@@ -61,7 +61,7 @@ export default function PlatformPage() {
     <>
       <header className="page-header">
         <div className="container">
-          <h1>Platform</h1>
+          <h1>Product</h1>
           <p>
             Ratesboard is a mortgage pricing engine built for operational reality: multiple channels,
             changing sheets, desk approvals, and strict separation between customer-facing rates and
@@ -76,8 +76,8 @@ export default function PlatformPage() {
             <p className="section__eyebrow">Pricing core</p>
             <h2>One engine, every channel</h2>
             <p className="section__intro">
-              The same calculation path powers your retail LO tools, broker portal, and lock desk —
-              so “what we quoted” and “what we locked” stay aligned.
+              The same calculation path powers your retail LO tools, broker portal and lock desk,
+              so what you quoted and what you locked stay aligned.
             </p>
             <div className="feature-grid">
               {pillars.slice(0, 3).map((item) => (
@@ -99,7 +99,7 @@ export default function PlatformPage() {
             <p className="section__eyebrow">Lock & governance</p>
             <h2>Desk workflows with clear boundaries</h2>
             <p className="section__intro">
-              Lock desks need more than a rate — they need policy, margin context, and a trail.
+              Lock desks need more than a rate. They need policy, margin context and a trail.
               Ratesboard keeps those tools in the right hands.
             </p>
             <div className="feature-grid">
@@ -132,6 +132,9 @@ export default function PlatformPage() {
           <p style={{ marginTop: "2.5rem" }}>
             <Link href="/contact" className="btn btn--primary">
               Request a demo
+            </Link>{" "}
+            <Link href="/lock-desk" className="btn btn--secondary" style={{ marginLeft: "0.5rem" }}>
+              See the lock desk
             </Link>{" "}
             <a href={`mailto:${CONTACT_EMAIL}`} className="btn btn--secondary" style={{ marginLeft: "0.5rem" }}>
               Talk to us

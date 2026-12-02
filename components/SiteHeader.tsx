@@ -5,7 +5,8 @@ import { useState } from "react";
 
 const navLinks = [
   { href: "/platform", label: "Product" },
-  { href: "/#lock-desk", label: "Lock desk" },
+  { href: "/lock-desk", label: "Lock desk" },
+  { href: "/lock-policy", label: "Lock policy" },
   { href: "/pricing", label: "Pricing" },
   { href: "/contact", label: "Contact" },
 ];
