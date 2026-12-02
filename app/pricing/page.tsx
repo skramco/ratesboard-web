@@ -6,7 +6,6 @@ export const metadata: Metadata = {
   title: "Pricing",
   description:
     "Ratesboard platform pricing starts at 0.5 bp of locked volume. Starter is free for 30 days.",
-  robots: { index: false, follow: false },
 };
 
 const included = [
