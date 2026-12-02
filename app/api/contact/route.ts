@@ -11,6 +11,7 @@ import {
   parseContactRequest,
 } from "@/lib/contact";
 import { CONFIRMATION_SUBJECT, confirmationEmail, internalEmail, internalSubject } from "@/lib/contact-email";
+import { EMAIL_LOGO_ATTACHMENT } from "@/lib/email-logo";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -59,6 +60,7 @@ export async function POST(request: Request) {
     subject: internalSubject(parsed.submission.company),
     html: internal.html,
     text: internal.text,
+    attachments: [EMAIL_LOGO_ATTACHMENT],
   };
   const internalResult = await sendWithRetry(resend, {
     payload: internalPayload,
@@ -77,6 +79,7 @@ export async function POST(request: Request) {
     subject: CONFIRMATION_SUBJECT,
     html: confirmation.html,
     text: confirmation.text,
+    attachments: [EMAIL_LOGO_ATTACHMENT],
   };
   const confirmationResult = await sendWithRetry(resend, {
     payload: confirmationPayload,
