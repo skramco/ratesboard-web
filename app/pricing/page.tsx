@@ -6,7 +6,6 @@ export const metadata: Metadata = {
   title: "Pricing",
   description:
     "Ratesboard platform pricing starts at 0.5 bp of locked volume. Starter is free for 30 days.",
-  robots: { index: false, follow: false },
 };
 
 const included = [
@@ -20,6 +19,10 @@ const questions = [
   {
     q: "What counts as locked volume?",
     a: "Locked volume is the dollar amount of loans locked in the month you are estimating. The calculator uses the figure you enter. What counts for billing is set in your agreement.",
+  },
+  {
+    q: "When is a loan billed?",
+    a: "You are only billed once per loan, on the initial lock. Re-locks, extensions or modifications are not billed again.",
   },
   {
     q: "How does the 30-day Starter work?",
@@ -107,6 +110,10 @@ export default function PricingPage() {
                 </li>
               </ul>
               <p className="plan-card__note">With both add-ons, the rate is 1 bp of locked volume.</p>
+              <p className="plan-card__note">
+                You are only billed once per loan, on the initial lock. Re-locks, extensions or
+                modifications are not billed again.
+              </p>
               <Link href="/contact" className="btn btn--primary">
                 Talk to us
               </Link>
