@@ -68,8 +68,8 @@ export default function HomePage() {
             <Link href="/contact" className="btn btn--primary">
               Request a demo
             </Link>
-            <Link href="/pricing" className="btn btn--secondary">
-              Start free for 30 days
+            <Link href="/pricing" className="hero__link">
+              See pricing <span aria-hidden="true">→</span>
             </Link>
           </div>
           <ul className="home-hero__proof" aria-label="Pricing at a glance">
@@ -86,7 +86,7 @@ export default function HomePage() {
         </div>
         <div className="container">
           <ProductShot
-            shot={SHOTS.priceALoanQuote}
+            shot={SHOTS.priceALoanLadder}
             priority
             sizes="(min-width: 1152px) 1088px, 100vw"
             className="product-shot--hero"
@@ -177,7 +177,14 @@ export default function HomePage() {
               <li>&quot;Apply now&quot; goes wherever you choose</li>
             </ul>
           </div>
-          <ProductShot shot={SHOTS.embedDesktop} />
+          <div className="embed-pair">
+            <ProductShot shot={SHOTS.embedDesktop} />
+            <ProductShot
+              shot={SHOTS.embedPhone}
+              sizes="(min-width: 1024px) 180px, 34vw"
+              className="product-shot--phone"
+            />
+          </div>
         </div>
       </section>
 
@@ -251,7 +258,7 @@ export default function HomePage() {
               Request a demo
             </Link>
             <Link href="/pricing" className="btn btn--ghost-light">
-              Start free
+              See pricing
             </Link>
           </div>
         </div>
