@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { LockWorkflowIllustration } from "@/components/LockWorkflowIllustration";
-import { RateDashboardIllustration } from "@/components/RateDashboardIllustration";
+import { ProductShot } from "@/components/ProductShot";
 import { CONTACT_EMAIL } from "@/lib/constants";
+import { SHOTS } from "@/lib/product-shots";
 
 export const metadata: Metadata = {
   title: "Platform",
@@ -88,13 +88,13 @@ export default function PlatformPage() {
               ))}
             </div>
           </div>
-          <RateDashboardIllustration />
+          <ProductShot shot={SHOTS.rateLadder} />
         </div>
       </section>
 
       <section className="section section--muted">
         <div className="container platform-split">
-          <LockWorkflowIllustration />
+          <ProductShot shot={SHOTS.lockDeskQueue} />
           <div>
             <p className="section__eyebrow">Lock & governance</p>
             <h2>Desk workflows with clear boundaries</h2>

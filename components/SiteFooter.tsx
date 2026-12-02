@@ -19,7 +19,8 @@ export function SiteFooter() {
         </Link>
 
         <nav className="site-footer__links" aria-label="Footer">
-          <Link href="/platform">Platform</Link>
+          <Link href="/platform">Product</Link>
+          <Link href="/pricing">Pricing</Link>
           <Link href="/contact">Contact</Link>
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Terms</Link>
