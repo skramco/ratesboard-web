@@ -10,11 +10,11 @@ export type ProductShotImage = {
 };
 
 export const SHOTS = {
-  priceALoanQuote: {
-    src: "/product/price-a-loan-quote.webp",
-    width: 2400,
-    height: 1500,
-    alt: "Price a loan in Ratesboard: the rate ladder for Conventional 30-yr fixed with closest to par marked, and the quote for 6.625% open beside it with price 100.200, credit to the borrower, P&I and the price breakdown.",
+  priceALoanLadder: {
+    src: "/product/price-a-loan-ladder.webp",
+    width: 2880,
+    height: 1520,
+    alt: "Price a loan in Ratesboard: the loan scenario beside the rate ladder for Conventional 30-yr fixed, best price across 3 investors, with 6.625% marked closest to par and each rate's price, points, cost or credit, P&I and investor.",
   },
   rateLadder: {
     src: "/product/rate-ladder.webp",
@@ -63,5 +63,11 @@ export const SHOTS = {
     width: 1600,
     height: 1200,
     alt: "Ratesboard pricing embedded on a lender's website in the lender's own colors: today's mortgage rates with points, cost or credit and monthly payment, and an Apply now button.",
+  },
+  embedPhone: {
+    src: "/product/embed-phone.webp",
+    width: 780,
+    height: 1688,
+    alt: "The same embedded pricing on a phone: the borrower's rates with points, cost or credit and monthly payment, the no-points rate marked, and Apply now.",
   },
 } satisfies Record<string, ProductShotImage>;
