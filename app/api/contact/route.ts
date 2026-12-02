@@ -9,7 +9,6 @@ import {
   VALIDATION_MESSAGE,
   isEmailAddress,
   parseContactRequest,
-  type ContactSubmission,
 } from "@/lib/contact";
 import { CONFIRMATION_SUBJECT, confirmationEmail, internalEmail, internalSubject } from "@/lib/contact-email";
 
@@ -51,19 +50,19 @@ export async function POST(request: Request) {
   const from = resolveFrom(process.env.CONTACT_FROM_EMAIL);
   const to = resolveTo(process.env.CONTACT_TO_EMAIL);
   const resend = new Resend(apiKey);
-  const submissionId = submissionKey(parsed.submission);
 
   const internal = internalEmail(parsed.submission);
+  const internalPayload: CreateEmailOptions = {
+    from,
+    to: [to],
+    replyTo: parsed.submission.email,
+    subject: internalSubject(parsed.submission.company),
+    html: internal.html,
+    text: internal.text,
+  };
   const internalResult = await sendWithRetry(resend, {
-    payload: {
-      from,
-      to: [to],
-      replyTo: parsed.submission.email,
-      subject: internalSubject(parsed.submission.company),
-      html: internal.html,
-      text: internal.text,
-    },
-    idempotencyKey: `contact-internal/${submissionId}`,
+    payload: internalPayload,
+    idempotencyKey: `contact-internal/${payloadKey(internalPayload)}`,
   });
 
   if (internalResult.error) {
@@ -72,15 +71,16 @@ export async function POST(request: Request) {
   }
 
   const confirmation = confirmationEmail(parsed.submission);
+  const confirmationPayload: CreateEmailOptions = {
+    from,
+    to: [parsed.submission.email],
+    subject: CONFIRMATION_SUBJECT,
+    html: confirmation.html,
+    text: confirmation.text,
+  };
   const confirmationResult = await sendWithRetry(resend, {
-    payload: {
-      from,
-      to: [parsed.submission.email],
-      subject: CONFIRMATION_SUBJECT,
-      html: confirmation.html,
-      text: confirmation.text,
-    },
-    idempotencyKey: `contact-confirm/${submissionId}`,
+    payload: confirmationPayload,
+    idempotencyKey: `contact-confirm/${payloadKey(confirmationPayload)}`,
   });
 
   if (confirmationResult.error) {
@@ -154,8 +154,12 @@ function resolveTo(value: string | undefined): string {
   return CONTACT_EMAIL;
 }
 
-function submissionKey(submission: ContactSubmission): string {
-  return createHash("sha256").update(JSON.stringify(submission)).digest("hex").slice(0, 40);
+// Resend rejects a reused idempotency key when the payload differs
+// (invalid_idempotent_request). The internal email carries a "Received" time,
+// so the key must cover the exact payload, not just the form fields. Identical
+// resends (retries, double-clicks in the same minute) still dedupe.
+function payloadKey(payload: CreateEmailOptions): string {
+  return createHash("sha256").update(JSON.stringify(payload)).digest("hex").slice(0, 40);
 }
 
 type SendError = { message: string; name?: string; statusCode?: number | null };
