@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import {
   SLIDER_MAX_VOLUME,
   SLIDER_POSITION_MAX,
+  MONTHLY_PRICE_CAP,
   formatBasisPoints,
   formatUsd,
   groupDigits,
@@ -164,6 +165,11 @@ export function PricingCalculator() {
           <p className="pricing-result__monthly" aria-live="polite">
             {formatUsd(quote.monthly)}
           </p>
+          {quote.capped ? (
+            <p className="pricing-result__cap" role="status">
+              Capped at {formatUsd(MONTHLY_PRICE_CAP)}/month
+            </p>
+          ) : null}
           <p className="pricing-result__basis">
             {digits === ""
               ? "Enter a monthly locked volume."

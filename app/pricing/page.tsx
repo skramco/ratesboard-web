@@ -33,6 +33,10 @@ const questions = [
     a: "Yes. Either add-on can be added to the platform plan. Each one adds 0.25 bp. With the base rate and both add-ons, the total is 1 bp.",
   },
   {
+    q: "Is pricing capped?",
+    a: "Pricing is capped at $50,000 per month.",
+  },
+  {
     q: "Who do I contact?",
     a: "Send a note through the contact page and the team will follow up.",
   },
@@ -110,6 +114,7 @@ export default function PricingPage() {
                 </li>
               </ul>
               <p className="plan-card__note">With both add-ons, the rate is 1 bp of locked volume.</p>
+              <p className="plan-card__note">Pricing is capped at $50,000 per month.</p>
               <p className="plan-card__note">
                 You are only billed once per loan, on the initial lock. Re-locks, extensions or
                 modifications are not billed again.
