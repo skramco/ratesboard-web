@@ -1,14 +1,21 @@
 /**
  * Locked-volume pricing.
  *
- * monthly = volume * (0.5 + 0.25 * api + 0.25 * los) / 10000
- * where api and los are 1 when that add-on is on and 0 when it is off.
+ * uncapped = volume * (0.5 + 0.25 * api + 0.25 * los) / 10000
+ * monthly = min(uncapped, 50000)
+ * annual = 12 * monthly
+ * effective bp = monthly / volume * 10000
+ *
+ * api and los are 1 when that add-on is on and 0 when it is off.
  * 0.5 bp of $100,000,000 is $5,000. Both add-ons make it 1 bp, or $10,000.
+ * The total monthly bill, base plus both add-ons, is capped at $50,000.
  */
 
 export const BASE_BP = 0.5;
 export const ADDON_BP = 0.25;
 export const BP_DENOMINATOR = 10_000;
+/** Cap on the total monthly bill (base + API + LOS). */
+export const MONTHLY_PRICE_CAP = 50_000;
 
 /** Slider domain. Typed amounts may be lower (including 0) and are capped here. */
 export const SLIDER_MIN_VOLUME = 10_000_000;
@@ -26,29 +33,43 @@ export type PricingQuote = {
   base: number;
   api: number;
   los: number;
+  /** True when the uncapped total is at or above the monthly cap. */
+  capped: boolean;
 };
 
-export function estimateMonthlyCost(volume: number, api: boolean, los: boolean): number {
+function nominalBp(api: boolean, los: boolean): number {
+  return BASE_BP + (api ? ADDON_BP : 0) + (los ? ADDON_BP : 0);
+}
+
+function uncappedMonthly(volume: number, api: boolean, los: boolean): number {
   if (!Number.isFinite(volume) || volume <= 0) return 0;
-  const apiUnits = api ? 1 : 0;
-  const losUnits = los ? 1 : 0;
-  return (volume * (BASE_BP + ADDON_BP * apiUnits + ADDON_BP * losUnits)) / BP_DENOMINATOR;
+  return (volume * nominalBp(api, los)) / BP_DENOMINATOR;
+}
+
+export function estimateMonthlyCost(volume: number, api: boolean, los: boolean): number {
+  return Math.min(uncappedMonthly(volume, api, los), MONTHLY_PRICE_CAP);
 }
 
 export function pricingQuote(volume: number, api: boolean, los: boolean): PricingQuote {
   const safe = Number.isFinite(volume) && volume > 0 ? volume : 0;
-  const base = (safe * BASE_BP) / BP_DENOMINATOR;
-  const apiCost = api ? (safe * ADDON_BP) / BP_DENOMINATOR : 0;
-  const losCost = los ? (safe * ADDON_BP) / BP_DENOMINATOR : 0;
-  const monthly = estimateMonthlyCost(safe, api, los);
+  const statedBp = nominalBp(api, los);
+  const baseRaw = (safe * BASE_BP) / BP_DENOMINATOR;
+  const apiRaw = api ? (safe * ADDON_BP) / BP_DENOMINATOR : 0;
+  const losRaw = los ? (safe * ADDON_BP) / BP_DENOMINATOR : 0;
+  const uncapped = uncappedMonthly(safe, api, los);
+  const monthly = Math.min(uncapped, MONTHLY_PRICE_CAP);
+  const capped = safe > 0 && uncapped >= MONTHLY_PRICE_CAP;
+  const parts = baseRaw + apiRaw + losRaw;
+  const scale = capped && parts > 0 ? monthly / parts : 1;
   return {
     volume: safe,
-    effectiveBp: BASE_BP + (api ? ADDON_BP : 0) + (los ? ADDON_BP : 0),
+    effectiveBp: safe > 0 ? (monthly / safe) * BP_DENOMINATOR : statedBp,
     monthly,
     annual: monthly * 12,
-    base,
-    api: apiCost,
-    los: losCost,
+    base: baseRaw * scale,
+    api: apiRaw * scale,
+    los: losRaw * scale,
+    capped,
   };
 }
 
