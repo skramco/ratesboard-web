@@ -438,7 +438,8 @@ export default function HomePage() {
           <p className="section__intro">
             Most pricing engines make you sit through a sales call to learn what they cost. Ratesboard charges
             a fraction of a basis point on the loans you lock, once per loan, with a monthly cap. Users,
-            investors and products are unlimited.
+            investors and products are unlimited.{" "}
+            <Link href="/pricing-engine-cost">How pricing engines are priced</Link>.
           </p>
           <div className="home-price">
             <div>
@@ -479,7 +480,10 @@ export default function HomePage() {
           <div className="home-sec__intro">
             <p className="section__eyebrow">What is different</p>
             <h2>Same job. A different kind of engine.</h2>
-            <p className="section__intro">If you have run a pricing engine before, this is what changes.</p>
+            <p className="section__intro">
+              If you have run a pricing engine before, this is what changes. New to them? Read{" "}
+              <Link href="/mortgage-pricing-engine">what a mortgage pricing engine (PPE) is</Link>.
+            </p>
           </div>
           <div className="compare" role="table" aria-label="A typical pricing engine compared with Ratesboard">
             <div className="compare__row compare__head" role="row">

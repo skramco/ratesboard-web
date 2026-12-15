@@ -67,7 +67,8 @@ export default function PlatformPage() {
           <p>
             Ratesboard is a mortgage product and pricing engine (PPE) built for operational reality: multiple channels,
             changing sheets, desk approvals, and strict separation between customer-facing rates and
-            internal margin.
+            internal margin. New to the category? Read{" "}
+            <Link href="/mortgage-pricing-engine">what a mortgage pricing engine is</Link>.
           </p>
         </div>
       </header>

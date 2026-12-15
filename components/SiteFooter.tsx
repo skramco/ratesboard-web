@@ -24,6 +24,8 @@ export function SiteFooter() {
           <Link href="/lock-policy">Lock policy</Link>
           <Link href="/pricing">Pricing</Link>
           <Link href="/investors">Investors</Link>
+          <Link href="/guides">Guides</Link>
+          <Link href="/mortgage-pricing-engine">What is a PPE?</Link>
           <Link href="/contact">Contact</Link>
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Terms</Link>
