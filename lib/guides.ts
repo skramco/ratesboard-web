@@ -35,6 +35,48 @@ export const GUIDES: Guide[] = [
       "A buyer's checklist for choosing a mortgage product and pricing engine (PPE): the questions to ask every vendor and how to run a side by side pricing test.",
     updated: "2026-12-15",
   },
+  {
+    path: "/ai-mortgage-pricing",
+    title: "AI mortgage pricing",
+    description:
+      "Where AI helps in a mortgage pricing engine and where it should stay out: plain-words scenario pricing, AI rate sheet reading and guideline search, with every price still traceable.",
+    updated: "2026-12-15",
+  },
+  {
+    path: "/correspondent-pricing-engine",
+    title: "Correspondent pricing engine",
+    description:
+      "What correspondent lenders need from a mortgage pricing engine: every investor's sheet live, best execution you can trust, guidelines beside the price and both sides of the trade.",
+    updated: "2026-12-15",
+  },
+  {
+    path: "/wholesale-pricing-engine",
+    title: "Wholesale and broker pricing engine",
+    description:
+      "What a wholesale mortgage pricing engine needs for the broker channel: one price stack for retail and wholesale, broker comp, margin brokers never see and exception limits.",
+    updated: "2026-12-15",
+  },
+  {
+    path: "/rate-sheet-management",
+    title: "Mortgage rate sheet management",
+    description:
+      "How mortgage rate sheets get into a pricing engine: ingestion from spreadsheets and PDFs, mapping, versions and midday reprices, and how Ratesboard reads and checks every sheet.",
+    updated: "2026-12-15",
+  },
+  {
+    path: "/llpa-pricing-rules",
+    title: "Loan level price adjustments (LLPAs) and pricing rules",
+    description:
+      "LLPAs explained: what loan level price adjustments are, how LLPA grids work, how they stack with investor adjustments and margin, and how pricing rules handle them.",
+    updated: "2026-12-15",
+  },
+  {
+    path: "/best-execution",
+    title: "Mortgage best execution",
+    description:
+      "Mortgage best execution (best ex) explained: how lenders compare investors on every loan, why adjustments and eligibility decide the winner, and what a pricing engine needs.",
+    updated: "2026-12-15",
+  },
 ];
 
 export function guideFor(path: string): Guide {

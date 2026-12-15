@@ -5,7 +5,7 @@ import { ProductShot } from "@/components/ProductShot";
 import { SHOTS } from "@/lib/product-shots";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Mortgage lock desk",
+  title: "Mortgage lock desk software",
   description:
     "A lock desk built to protect every basis point: margin against target on every lock, automatic review triggers, approval chains for concessions, and granular margin to price sharper where you compete.",
   path: "/lock-desk",

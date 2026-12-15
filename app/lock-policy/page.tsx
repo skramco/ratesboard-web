@@ -5,7 +5,7 @@ import { ProductShot } from "@/components/ProductShot";
 import { SHOTS } from "@/lib/product-shots";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Lock policy",
+  title: "Mortgage lock policy",
   description:
     "Lock policy that protects margin: floats, initial locks, reprice, relock, extensions, program change, float downs, Overnight, price exceptions and desk operations, by channel.",
   path: "/lock-policy",
