@@ -109,7 +109,7 @@ export function InvestorSignupForm() {
         <h3 ref={doneHeading} tabIndex={-1}>
           Thanks. {doneCompany} is on the list.
         </h3>
-        <p>Here is what happens next:</p>
+        <p>We just sent you a thank-you email with a copy of your details. Here is what happens next:</p>
         <ol>
           <li>We reply within one business day to set a short call.</li>
           <li>You send your guides, matrices, lock policy and a current rate sheet.</li>
