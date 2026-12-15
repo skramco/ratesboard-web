@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { HedgeProviderBand } from "@/components/HedgeProviderBand";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ProductShot } from "@/components/ProductShot";
@@ -48,6 +49,7 @@ const triggers = [
   { name: "Loan milestones missing", detail: "The milestones you require before a lock" },
   { name: "Past the investor cutoff", detail: "Held for Overnight, sent to review, or not offered" },
   { name: "Lock volume cap reached", detail: "Per loan officer, organization or channel" },
+  { name: "Hedge coverage out of range", detail: "When a lock would push coverage past your band", soon: true },
 ];
 
 const roles = [
@@ -209,13 +211,18 @@ export default function LockDeskPage() {
           <ul className="trigger-list">
             {triggers.map((trigger) => (
               <li key={trigger.name}>
-                <strong>{trigger.name}</strong>
+                <strong>
+                  {trigger.name}
+                  {"soon" in trigger && trigger.soon ? <span className="soon-pill">Coming soon</span> : null}
+                </strong>
                 <span>{trigger.detail}</span>
               </li>
             ))}
           </ul>
         </div>
       </section>
+
+      <HedgeProviderBand variant="navy" />
 
       <section className="section home-sec">
         <div className="container">

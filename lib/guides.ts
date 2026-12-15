@@ -11,7 +11,29 @@ export type Guide = {
   description: string;
   /** ISO date the content last changed. Shown on the page and used in structured data. */
   updated: string;
+  /** Section on /guides. Defaults to "pricing". */
+  group?: GuideGroup;
 };
+
+export type GuideGroup = "pricing" | "capital-markets";
+
+export const GUIDE_GROUPS: { id: GuideGroup; title: string; intro: string }[] = [
+  {
+    id: "pricing",
+    title: "Pricing engine",
+    intro: "What a mortgage product and pricing engine (PPE) does, what it costs and how to choose one.",
+  },
+  {
+    id: "capital-markets",
+    title: "Capital markets",
+    intro:
+      "Hedging, mandatory execution, pull-through and the components of price, for secondary and capital markets teams.",
+  },
+];
+
+export function guideGroup(guide: Guide): GuideGroup {
+  return guide.group ?? "pricing";
+}
 
 export const GUIDES: Guide[] = [
   {
@@ -76,6 +98,78 @@ export const GUIDES: Guide[] = [
     description:
       "Mortgage best execution (best ex) explained: how lenders compare investors on every loan, why adjustments and eligibility decide the winner, and what a pricing engine needs.",
     updated: "2026-12-15",
+  },
+  {
+    path: "/mortgage-pipeline-hedging",
+    title: "Mortgage pipeline hedging 101",
+    description:
+      "How mortgage lenders hedge a locked pipeline: interest rate risk, TBAs, pull-through, coverage, rate shock and mark to market, and how the pricing engine and hedge provider work together.",
+    updated: "2026-12-15",
+    group: "capital-markets",
+  },
+  {
+    path: "/margin-leakage",
+    title: "Margin leakage in mortgage lending",
+    description:
+      "Where basis points leak between the price, the lock, the hedge and the sale: concessions, absorbed LLPAs, relocks, float downs, stale prices, pair-offs and missed pay-ups.",
+    updated: "2026-12-15",
+    group: "capital-markets",
+  },
+  {
+    path: "/best-efforts-vs-mandatory",
+    title: "Best efforts vs. mandatory delivery",
+    description:
+      "Best efforts and mandatory delivery compared: how each works, the price difference, pair-off risk, who carries fallout and when each makes sense.",
+    updated: "2026-12-15",
+    group: "capital-markets",
+  },
+  {
+    path: "/best-efforts-to-mandatory",
+    title: "Moving from best efforts to mandatory",
+    description:
+      "How a mortgage lender moves from best efforts to mandatory delivery: readiness, choosing a hedge provider, running both side by side, and how the pricing engine helps.",
+    updated: "2026-12-15",
+    group: "capital-markets",
+  },
+  {
+    path: "/pricing-to-mandatory",
+    title: "Pricing to mandatory execution",
+    description:
+      "Pricing loans off mandatory and TBA execution instead of best efforts sheets, pricing to your hedge provider, auto-locking into the hedge and putting better execution into the price.",
+    updated: "2026-12-15",
+    group: "capital-markets",
+  },
+  {
+    path: "/pull-through",
+    title: "Pull-through and fallout",
+    description:
+      "Mortgage pull-through explained: how it is measured, what moves it, why it sets the hedge ratio, and how lock policy affects fallout.",
+    updated: "2026-12-15",
+    group: "capital-markets",
+  },
+  {
+    path: "/mortgage-price-components",
+    title: "Components of a mortgage price",
+    description:
+      "Every component behind a mortgage price beyond the rate sheet: guarantee fee, buy-up and buy-down, servicing value, high balance, spec pay-ups, hedge cost and margin.",
+    updated: "2026-12-15",
+    group: "capital-markets",
+  },
+  {
+    path: "/spec-pool-pay-ups",
+    title: "Spec pool pay-ups",
+    description:
+      "Specified pool pay-ups explained: which loan traits earn them, how pool allocation captures them, and how to price part of the pay-up back to the borrower.",
+    updated: "2026-12-15",
+    group: "capital-markets",
+  },
+  {
+    path: "/buy-up-buy-down",
+    title: "Buy-up and buy-down grids",
+    description:
+      "How guarantee fee buy-up and buy-down grids trade ongoing fees against upfront price, how they fit note rates into MBS coupons, and how to choose the best one per loan.",
+    updated: "2026-12-15",
+    group: "capital-markets",
   },
 ];
 

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { GUIDES, type Guide } from "@/lib/guides";
+import { GUIDES, guideGroup, type Guide } from "@/lib/guides";
 import { SITE_URL } from "@/lib/seo";
 
 export type GuideFaq = { q: string; a: string };
@@ -25,7 +25,9 @@ function formatDate(iso: string): string {
 /** Layout for a guide: breadcrumb, title, body, questions, related guides, and structured data. */
 export function GuideArticle({ guide, lead, faqs = [], children }: GuideArticleProps) {
   const url = `${SITE_URL}${guide.path}`;
-  const others = GUIDES.filter((g) => g.path !== guide.path);
+  const others = GUIDES.filter(
+    (g) => g.path !== guide.path && guideGroup(g) === guideGroup(guide),
+  );
 
   const jsonLd = {
     "@context": "https://schema.org",
