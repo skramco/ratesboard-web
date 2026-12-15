@@ -181,6 +181,22 @@ export default function LockPolicyPage() {
         </div>
       </section>
 
+      <section className="section section--muted home-sec">
+        <div className="container">
+          <div className="home-sec__intro">
+            <p className="section__eyebrow">Lock policy and the hedge</p>
+            <h2>Every lock policy event has a hedge cost</h2>
+            <p className="section__intro">
+              A relock, an extension, a float down or a program change moves the hedge and pull-through. When the
+              policy prices each event at its real cost, the margin stays with the lender instead of leaking out
+              one free extension at a time. Read{" "}
+              <Link href="/pull-through">pull-through and fallout</Link> and{" "}
+              <Link href="/margin-leakage">margin leakage</Link>.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <section className="section section--navy">
         <div className="container cta-band">
           <h2>Bring your lock policy. We will load it.</h2>

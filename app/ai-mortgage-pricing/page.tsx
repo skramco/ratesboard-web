@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GuideArticle, type GuideFaq } from "@/components/GuideArticle";
+import { GuideShot } from "@/components/GuideFigures";
 import { guideFor } from "@/lib/guides";
 import { pageMetadata } from "@/lib/seo";
 
@@ -37,8 +38,8 @@ export default function AiMortgagePricingPage() {
     >
       <h2>The short answer</h2>
       <p>
-        <strong>AI mortgage pricing</strong> means using AI to do the slow, manual parts of pricing a
-        loan: turning a scenario into loan fields, reading rate sheets, and answering guideline
+        <strong>AI mortgage pricing</strong> means using AI to do the slow, manual parts of pricing
+        a loan: turning a scenario into loan fields, reading rate sheets, and answering guideline
         questions. The price itself should still come from a deterministic{" "}
         <Link href="/mortgage-pricing-engine">mortgage pricing engine</Link>, with every adjustment
         traceable to a rate sheet or a policy. A price nobody can explain is not one a lender can
@@ -72,19 +73,25 @@ export default function AiMortgagePricingPage() {
         and the price after it.
       </p>
 
+      <GuideShot shot="rateLadder">
+        <strong>The math stays deterministic.</strong> The rate ladder is priced from the rate
+        sheets and rules, the same way every time, with the winning investor on every rate. Sample
+        data.
+      </GuideShot>
+
       <h2>Where AI should stay out</h2>
       <ul>
         <li>
-          <strong>The math of the price.</strong> Base prices, LLPAs, investor adjustments and margin
-          come from published sheets and your policy, applied the same way every time.
+          <strong>The math of the price.</strong> Base prices, LLPAs, investor adjustments and
+          margin come from published sheets and your policy, applied the same way every time.
         </li>
         <li>
           <strong>Hidden assumptions.</strong> Every field the AI filled in should be visible and
           editable.
         </li>
         <li>
-          <strong>Publishing without review.</strong> A rate sheet read by an assistant still needs a
-          person to confirm it before loans price against it.
+          <strong>Publishing without review.</strong> A rate sheet read by an assistant still needs
+          a person to confirm it before loans price against it.
         </li>
       </ul>
 

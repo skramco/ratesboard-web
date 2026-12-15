@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GuideArticle, type GuideFaq } from "@/components/GuideArticle";
+import { PriceStackDiagram, GuideShot } from "@/components/GuideFigures";
 import { guideFor } from "@/lib/guides";
 import { pageMetadata } from "@/lib/seo";
 
@@ -18,10 +19,22 @@ const MINUS = "−";
 /** Illustrative grid: credit score rows by LTV columns, in points. Not any agency's real grid. */
 const gridCols = ["60.01 to 70", "70.01 to 75", "75.01 to 80", "80.01 to 85"];
 const gridRows = [
-  { score: "780 and above", cells: ["0.000", "0.000", `${MINUS}0.125`, `${MINUS}0.250`] },
-  { score: "760 to 779", cells: ["0.000", `${MINUS}0.125`, `${MINUS}0.250`, `${MINUS}0.375`] },
-  { score: "740 to 759", cells: [`${MINUS}0.125`, `${MINUS}0.250`, `${MINUS}0.375`, `${MINUS}0.500`] },
-  { score: "720 to 739", cells: [`${MINUS}0.250`, `${MINUS}0.500`, `${MINUS}0.625`, `${MINUS}0.750`] },
+  {
+    score: "780 and above",
+    cells: ["0.000", "0.000", `${MINUS}0.125`, `${MINUS}0.250`],
+  },
+  {
+    score: "760 to 779",
+    cells: ["0.000", `${MINUS}0.125`, `${MINUS}0.250`, `${MINUS}0.375`],
+  },
+  {
+    score: "740 to 759",
+    cells: [`${MINUS}0.125`, `${MINUS}0.250`, `${MINUS}0.375`, `${MINUS}0.500`],
+  },
+  {
+    score: "720 to 739",
+    cells: [`${MINUS}0.250`, `${MINUS}0.500`, `${MINUS}0.625`, `${MINUS}0.750`],
+  },
 ];
 
 const faqs: GuideFaq[] = [
@@ -54,8 +67,8 @@ export default function LlpaPricingRulesPage() {
       <p>
         A <strong>loan level price adjustment</strong> (LLPA) changes a loan&apos;s base price based
         on its risk. Agencies and investors publish LLPAs as grids beside their rate sheets. A{" "}
-        <Link href="/mortgage-pricing-engine">mortgage pricing engine</Link> finds the cells each loan
-        falls into and applies them to every rate.
+        <Link href="/mortgage-pricing-engine">mortgage pricing engine</Link> finds the cells each
+        loan falls into and applies them to every rate.
       </p>
       <p>Common LLPA drivers include:</p>
       <ul>
@@ -104,6 +117,8 @@ export default function LlpaPricingRulesPage() {
         every other grid the loan touches and adds those adjustments too.
       </p>
 
+      <PriceStackDiagram />
+
       <h2>How LLPAs stack with everything else</h2>
       <ol>
         <li>
@@ -129,10 +144,15 @@ export default function LlpaPricingRulesPage() {
         and the lines add up to the final price.
       </p>
 
+      <GuideShot shot="priceALoanTrayPanel">
+        <strong>Each LLPA on its own line.</strong> The price breakdown lists every adjustment the
+        loan picked up, so nobody has to guess why a price moved. Sample data.
+      </GuideShot>
+
       <h2>Pricing rules beyond the grids</h2>
       <p>
-        Agency and investor grids are only part of the story. Lenders add their own pricing rules:
-        a better price for a target market, an adjustment for a loan feature, or a margin change for
+        Agency and investor grids are only part of the story. Lenders add their own pricing rules: a
+        better price for a target market, an adjustment for a loan feature, or a margin change for
         one branch. In some engines, rules can only use a fixed list of fields.
       </p>
       <p>Ratesboard lets you:</p>

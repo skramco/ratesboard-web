@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
+import { HedgeProviderBand } from "@/components/HedgeProviderBand";
 import { ProductShot } from "@/components/ProductShot";
 import { CONTACT_EMAIL } from "@/lib/constants";
 import { SHOTS } from "@/lib/product-shots";
@@ -116,6 +117,8 @@ export default function PlatformPage() {
           </div>
         </div>
       </section>
+
+      <HedgeProviderBand variant="navy" />
 
       <section className="section">
         <div className="container">

@@ -3,6 +3,7 @@ import { DynamicRuleDemo } from "@/components/home/DynamicRuleDemo";
 import { HomePriceCalc } from "@/components/home/HomePriceCalc";
 import { MarginLayersDemo } from "@/components/home/MarginLayersDemo";
 import { NearMissDemo } from "@/components/home/NearMissDemo";
+import { HedgeProviderBand } from "@/components/HedgeProviderBand";
 import { ProductShot } from "@/components/ProductShot";
 import { RateSheetWorkbenchPreview } from "@/components/RateSheetWorkbenchPreview";
 import {
@@ -85,6 +86,11 @@ const comparison = [
     topic: "Lock desk",
     typical: "Approvals by email and a margin report the next day",
     ours: "Margin against target on every lock, review triggers and approval chains",
+  },
+  {
+    topic: "Hedging",
+    typical: "Sold by the same vendor, or locks re-keyed into the hedge system",
+    ours: "Works with your independent hedge provider (coming soon)",
   },
   {
     topic: "Cost",
@@ -186,6 +192,7 @@ export default function HomePage() {
               See lock policy
             </Link>
           </div>
+          <HedgeProviderBand variant="embedded" />
         </div>
       </section>
 

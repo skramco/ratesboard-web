@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GuideArticle, type GuideFaq } from "@/components/GuideArticle";
+import { RateSheetFlowDiagram, GuideShot } from "@/components/GuideFigures";
 import { guideFor } from "@/lib/guides";
 import { pageMetadata } from "@/lib/seo";
 
@@ -44,6 +45,8 @@ export default function CorrespondentPricingEnginePage() {
         the results, so the lender can lock at the best execution and know who it is selling to.
       </p>
 
+      <RateSheetFlowDiagram />
+
       <h2>What correspondent lenders need</h2>
       <h3>Every investor&apos;s sheet, live</h3>
       <p>
@@ -75,11 +78,16 @@ export default function CorrespondentPricingEnginePage() {
         Ratesboard. See <Link href="/lock-policy">lock policy</Link>.
       </p>
 
+      <GuideShot shot="rateLadder">
+        <strong>Best price across investors.</strong> Every rate on the ladder shows which investor
+        won it. Sample data with made-up investors.
+      </GuideShot>
+
       <h2>For correspondent investors</h2>
       <p>
         Investors can join Ratesboard at no cost. Their rate sheet, seller guide and lock policy go
-        into the engine, so sellers price and qualify their loans exactly as published. Learn more on
-        the <Link href="/investors">investors page</Link>.
+        into the engine, so sellers price and qualify their loans exactly as published. Learn more
+        on the <Link href="/investors">investors page</Link>.
       </p>
 
       <h2>Cost for growing correspondents</h2>

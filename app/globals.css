@@ -2762,11 +2762,11 @@ a:hover {
   text-decoration: none;
 }
 
-.guide-list a:hover h2 {
+.guide-list a:hover h3 {
   color: var(--blue);
 }
 
-.guide-list h2 {
+.guide-list h3 {
   margin: 0 0 0.4rem;
   color: var(--navy);
   font-size: 1.125rem;
@@ -2780,4 +2780,346 @@ a:hover {
 .pricing-why {
   max-width: 40rem;
   margin: 1.5rem 0;
+}
+
+.guide-group + .guide-group {
+  margin-top: 3rem;
+}
+
+.guide-group > h2 {
+  font-size: 1.5rem;
+}
+
+/* Coming soon: hedge provider roadmap */
+.soon-pill {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--blue);
+  background: #e8f0ff;
+  border-radius: 999px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.hedge-roadmap {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  border: 1px solid var(--slate-200);
+  border-radius: 0.75rem;
+  background: var(--white);
+}
+
+.prose .hedge-roadmap h2,
+.hedge-roadmap h2 {
+  margin-top: 0;
+  font-size: 1.25rem;
+}
+
+.prose .hedge-roadmap ul {
+  padding-left: 0;
+  list-style: none;
+}
+
+.hedge-roadmap li {
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--slate-100);
+}
+
+.hedge-roadmap li:last-child {
+  border-bottom: 0;
+}
+
+.hedge-roadmap__note {
+  font-size: 0.9375rem;
+}
+
+.hedge-band__cols {
+  display: grid;
+  gap: 2rem;
+  margin-top: 1.75rem;
+}
+
+@media (min-width: 768px) {
+  .hedge-band__cols {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.hedge-band h3 {
+  margin: 0 0 0.85rem;
+  font-size: 1.0625rem;
+}
+
+.hedge-band__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 1.75rem 0 0;
+  font-weight: 600;
+}
+
+.hedge-band__links a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+.section--navy .hedge-band__links a {
+  color: #8fb8ff;
+}
+
+.home-cm .hedge-band {
+  margin-top: 3.5rem;
+  padding-top: 3rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.section--navy .soon-pill {
+  color: #ffffff;
+  background: rgba(107, 163, 255, 0.3);
+}
+
+/* Guide imagery: hero with photo, cards, figures and diagrams */
+.guide-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 3rem 0 3.25rem;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(20, 104, 249, 0.18), transparent 45%),
+    linear-gradient(135deg, #eef4ff 0%, #f8fafc 55%, #e8f7f3 100%);
+  border-bottom: 1px solid var(--slate-200);
+}
+
+.guide-hero--capital-markets {
+  color: var(--white);
+  background:
+    radial-gradient(circle at 90% 10%, rgba(16, 185, 129, 0.35), transparent 40%),
+    radial-gradient(circle at 10% 100%, rgba(20, 104, 249, 0.45), transparent 50%),
+    linear-gradient(135deg, #031e48 0%, #072d63 60%, #0b3b5c 100%);
+  border-bottom: 0;
+}
+
+.guide-hero__inner {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .guide-hero__inner {
+    grid-template-columns: minmax(0, 1fr) 460px;
+    gap: 3.5rem;
+  }
+}
+
+.guide-hero h1 {
+  margin: 0 0 0.85rem;
+  font-size: clamp(1.85rem, 3.4vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.guide-hero__eyebrow {
+  display: inline-block;
+  margin: 0 0 0.85rem;
+  padding: 0.2rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--blue);
+  background: rgba(20, 104, 249, 0.1);
+  border-radius: 999px;
+}
+
+.guide-hero--capital-markets .guide-hero__eyebrow {
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.15);
+}
+
+.guide-hero__lead {
+  margin: 0;
+  max-width: 38rem;
+  font-size: 1.0625rem;
+  color: var(--slate-600);
+}
+
+.guide-hero--capital-markets .guide-hero__lead,
+.guide-hero--capital-markets .breadcrumb a {
+  color: #cbd5e1;
+}
+
+.guide-hero--capital-markets .breadcrumb,
+.guide-hero--capital-markets .guide-meta {
+  color: #94a3b8;
+}
+
+.guide-hero .guide-meta {
+  margin: 0.9rem 0 0;
+  font-size: 0.875rem;
+  color: var(--slate-400);
+}
+
+.guide-hero__photo {
+  position: relative;
+  margin: 0;
+}
+
+.guide-hero__photo::before {
+  content: "";
+  position: absolute;
+  inset: 1rem -1rem -1rem 1rem;
+  border-radius: 1.25rem;
+  background: linear-gradient(135deg, var(--blue), #10b981);
+  opacity: 0.9;
+}
+
+.guide-hero__photo img {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 1.25rem;
+  box-shadow: 0 20px 45px rgba(3, 30, 72, 0.25);
+}
+
+@media (max-width: 959px) {
+  .guide-hero__photo {
+    margin-right: 1rem;
+  }
+}
+
+/* Guide cards on /guides */
+.prose .guide-list--cards {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 1.25rem;
+}
+
+.guide-card {
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: 1rem;
+  border-top: 4px solid var(--blue);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.guide-card--capital-markets {
+  border-top-color: #10b981;
+}
+
+.guide-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(3, 30, 72, 0.12);
+}
+
+.guide-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.guide-card__body {
+  padding: 1rem 1.15rem 1.25rem;
+}
+
+.guide-card__body p {
+  font-size: 0.9375rem;
+}
+
+/* More guides with thumbnails */
+.guide-related__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide > .guide-related {
+  max-width: none;
+}
+
+.guide-related__list a {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.5rem;
+  color: var(--navy);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  text-decoration: none;
+  border: 1px solid var(--slate-200);
+  border-radius: 0.75rem;
+}
+
+.guide-related__list a:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.guide-related__list img {
+  flex: none;
+  width: 80px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 0.5rem;
+}
+
+/* Figures inside a guide: app screenshots and diagrams */
+.guide-figure {
+  margin: 2rem 0;
+}
+
+.guide > .guide-figure--wide {
+  max-width: 58rem;
+}
+
+.guide-figure .product-shot {
+  margin: 0;
+}
+
+.guide-figure figcaption {
+  margin-top: 0.7rem;
+  font-size: 0.875rem;
+  color: var(--slate-600);
+}
+
+.guide-figure figcaption strong {
+  color: var(--navy);
+}
+
+.guide-diagram {
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #f5f8ff, #f0fbf7);
+  border: 1px solid var(--slate-200);
+  border-radius: 1rem;
+}
+
+.guide-diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.guide-diagram text {
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.guide-diagram .mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+/* Colorful key-point callout */
+.guide-callout {
+  background: linear-gradient(135deg, #eef4ff, #f0fbf7);
+}
+
+.guide-figure--tall .product-shot {
+  max-width: 400px;
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GuideArticle, type GuideFaq } from "@/components/GuideArticle";
+import { GuideShot } from "@/components/GuideFigures";
 import { guideFor } from "@/lib/guides";
 import { pageMetadata } from "@/lib/seo";
 
@@ -90,6 +91,11 @@ export default function BestExecutionPage() {
         that gap is $300.
       </p>
 
+      <GuideShot shot="rateLadder">
+        <strong>Best ex on every rate.</strong> The ladder compares investors at each rate and marks
+        the best price. Sample data with made-up investors.
+      </GuideShot>
+
       <h2>What it takes to get best ex right</h2>
       <h3>Every investor priced on its live sheet</h3>
       <p>
@@ -105,9 +111,9 @@ export default function BestExecutionPage() {
       </p>
       <h3>Eligibility and near misses</h3>
       <p>
-        An investor that would be best ex but rejects the loan on an overlay is not best ex. Ratesboard
-        shows near misses: the one change that would make a loan eligible with an investor, and the
-        price after it.
+        An investor that would be best ex but rejects the loan on an overlay is not best ex.
+        Ratesboard shows near misses: the one change that would make a loan eligible with an
+        investor, and the price after it.
       </p>
       <h3>The full sell side at the lock</h3>
       <p>
