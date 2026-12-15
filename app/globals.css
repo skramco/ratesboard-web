@@ -1615,21 +1615,12 @@ a:hover {
   position: relative;
 }
 
-.home-hero__ledger {
-  margin-bottom: 2rem;
+/* The tray on its own is the phone's view; the full screen shows from 640px up. */
+.home-hero__tray {
+  display: none;
 }
 
-@media (min-width: 900px) {
-  .home-hero__ledger {
-    position: absolute;
-    top: 2.25rem;
-    right: 0.5rem;
-    width: 21rem;
-    margin: 0;
-  }
-}
-
-/* On a phone the screenshot is too small to read, so the breakdown takes its place. */
+/* On a phone the full screenshot is too small to read, so the tray on its own takes its place. */
 @media (max-width: 639px) {
   .home-hero__copy {
     text-align: left;
@@ -1649,6 +1640,12 @@ a:hover {
 
   .home-hero__media .product-shot--hero {
     display: none;
+  }
+
+  .home-hero__tray {
+    display: block;
+    max-width: 26rem;
+    margin: 0 auto;
   }
 }
 

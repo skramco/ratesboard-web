@@ -36,14 +36,6 @@ const breakdown: BreakdownLine[] = [
   { label: "Austin branch concession", source: "Approved by lock desk", bp: 12.5, price: "+0.125", desk: true },
 ];
 
-const heroBreakdown = [
-  { label: "Base price, Conv 30 Fixed 6.375%", price: "101.250", sign: 0 },
-  { label: "FICO 740 to 759 × LTV 80 to 85", price: `${MINUS}0.375`, sign: -1 },
-  { label: "Loan amount $400k to $500k", price: "+0.125", sign: 1 },
-  { label: "45-day lock", price: `${MINUS}0.125`, sign: -1 },
-  { label: "State, margin and concession", price: `${MINUS}0.675`, sign: -1 },
-];
-
 const capitalMarkets = [
   {
     title: "No leaked basis points",
@@ -154,33 +146,16 @@ export default function HomePage() {
         </div>
         <div className="container home-hero__media">
           <ProductShot
-            shot={SHOTS.priceALoanLadder}
+            shot={SHOTS.priceALoanTray}
             priority
             sizes="(min-width: 1152px) 1088px, 100vw"
             className="product-shot--hero"
           />
-          <div className="ledger home-hero__ledger" role="figure" aria-label="Sample price breakdown">
-            <div className="ledger__head">
-              <strong>Price breakdown</strong>
-              <span className="illus">Illustrative</span>
-            </div>
-            <ul className="ledger__rows">
-              {heroBreakdown.map((line) => (
-                <li key={line.label}>
-                  <span>{line.label}</span>
-                  <span className={signClass(line.sign)}>{line.price}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="ledger__total">
-              <span>Final price</span>
-              <span className="num">100.200</span>
-            </div>
-            <div className="ledger__check">
-              <span>Lines add to the price</span>
-              <span>Unexplained 0.0 bp</span>
-            </div>
-          </div>
+          <ProductShot
+            shot={SHOTS.priceALoanTrayPanel}
+            sizes="(max-width: 639px) 100vw, 1px"
+            className="home-hero__tray"
+          />
         </div>
       </section>
 

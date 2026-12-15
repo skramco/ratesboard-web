@@ -10,11 +10,17 @@ export type ProductShotImage = {
 };
 
 export const SHOTS = {
-  priceALoanLadder: {
-    src: "/product/price-a-loan-ladder.webp",
+  priceALoanTray: {
+    src: "/product/price-a-loan-tray.webp",
     width: 2880,
     height: 1520,
-    alt: "Price a loan in Ratesboard: the loan scenario beside the rate ladder for Conventional 30-yr fixed, best price across 3 investors, with 6.625% marked closest to par and each rate's price, points, cost or credit, P&I and investor.",
+    alt: "Price a loan in Ratesboard: the loan scenario and rate ladder for Conventional 30-yr fixed, with the Review pricing tray open on 6.625% at par from HARBOR: price 100.200, credit to borrower, P&I, the rate sheet it came from and the price breakdown from base price through each adjustment to the final price.",
+  },
+  priceALoanTrayPanel: {
+    src: "/product/price-a-loan-tray-panel.webp",
+    width: 1024,
+    height: 1520,
+    alt: "The Review pricing tray: 6.625% at par from HARBOR, price 100.200, credit to borrower $800, P&I, the current rate sheet, and the price breakdown from base price 101.450 through FICO and LTV, loan amount and retail margin adjustments to a final price of 100.200.",
   },
   rateLadder: {
     src: "/product/rate-ladder.webp",
