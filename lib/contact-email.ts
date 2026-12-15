@@ -18,17 +18,17 @@ export function subjectFragment(value: string): string {
     .trim();
 }
 
-export const CONFIRMATION_SUBJECT = "We received your Ratesboard request";
+export const CONFIRMATION_SUBJECT = "Thank you for reaching out to Ratesboard";
 
 export function internalSubject(company: string): string {
   return `New Ratesboard lender request: ${subjectFragment(company)}`;
 }
 
-const SITE_URL = "https://ratesboard.com";
+export const SITE_URL = "https://ratesboard.com";
 const SOURCE_LABEL = "Contact form";
 const FOOTER_LINK_STYLE = "color:#1468F9;text-decoration:underline;";
 
-const LENDER_CONFIRMATION_HTML = `<!DOCTYPE html>
+export const LENDER_CONFIRMATION_HTML = `<!DOCTYPE html>
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
 <head>
 <meta charset="utf-8">
@@ -39,9 +39,9 @@ const LENDER_CONFIRMATION_HTML = `<!DOCTYPE html>
 <meta name="format-detection" content="telephone=no, date=no, address=no, email=no, url=no">
 <meta name="color-scheme" content="light dark">
 <meta name="supported-color-schemes" content="light dark">
-<title>We received your Ratesboard request</title>
-<!-- Subject: We received your Ratesboard request -->
-<!-- Preheader (hidden text below): A copy of your submission is inside. -->
+<title>Thank you for reaching out to Ratesboard</title>
+<!-- Subject: Thank you for reaching out to Ratesboard -->
+<!-- Preheader (hidden text below): Thank you. A copy of your submission is inside. -->
 <!--[if mso]>
 <noscript><xml><o:OfficeDocumentSettings><o:AllowPNG/><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript>
 <style type="text/css">
@@ -108,7 +108,7 @@ const LENDER_CONFIRMATION_HTML = `<!DOCTYPE html>
 </head>
 <body id="body" class="bg-page" bgcolor="#EEF2F8" style="margin:0;padding:0;background-color:#EEF2F8;">
   <!-- Preheader: hidden preview text. The &zwnj;&nbsp; run stops clients pulling body text into the preview. -->
-  <div style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;">A copy of your submission is inside.&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;</div>
+  <div style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;">Thank you. A copy of your submission is inside.&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;</div>
 
   <table role="presentation" class="bg-page" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#EEF2F8" style="background-color:#EEF2F8;">
     <tr>
@@ -131,11 +131,11 @@ const LENDER_CONFIRMATION_HTML = `<!DOCTYPE html>
           <tr>
             <td class="bg-card px" bgcolor="#FFFFFF" style="padding:40px 32px 36px 32px;background-color:#FFFFFF;">
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
-                <tr><td class="t-eyebrow" style="padding:0 0 12px 0;font-family:'Plus Jakarta Sans', Arial, Helvetica, sans-serif;font-size:12px;line-height:16px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#1468F9;">Request received</td></tr>
-                <tr><td class="h1 t-head" style="padding:0 0 20px 0;font-family:'Plus Jakarta Sans', Arial, Helvetica, sans-serif;font-size:30px;line-height:38px;font-weight:800;letter-spacing:-0.02em;color:#031E48;">We received your Ratesboard request</td></tr>
+                <tr><td class="t-eyebrow" style="padding:0 0 12px 0;font-family:'Plus Jakarta Sans', Arial, Helvetica, sans-serif;font-size:12px;line-height:16px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#1468F9;">Thank you</td></tr>
+                <tr><td class="h1 t-head" style="padding:0 0 20px 0;font-family:'Plus Jakarta Sans', Arial, Helvetica, sans-serif;font-size:30px;line-height:38px;font-weight:800;letter-spacing:-0.02em;color:#031E48;">Thank you for reaching out</td></tr>
                 <tr><td>
               <p class="t-body" style="margin:0 0 12px 0;font-family:'Plus Jakarta Sans', Arial, Helvetica, sans-serif;font-size:18px;line-height:28px;font-weight:700;color:#031E48;">Hi {{name}},</p>
-              <p class="t-body" style="margin:0 0 28px 0;font-family:'Plus Jakarta Sans', Arial, Helvetica, sans-serif;font-size:16px;line-height:26px;font-weight:400;color:#33415C;">Thank you for reaching out. We are glad you are taking a look at Ratesboard, and a copy of what you sent is below for your records.</p>
+              <p class="t-body" style="margin:0 0 28px 0;font-family:'Plus Jakarta Sans', Arial, Helvetica, sans-serif;font-size:16px;line-height:26px;font-weight:400;color:#33415C;">Thank you for taking the time to tell us about your team. It genuinely means a lot that you are considering Ratesboard. We built it for capital markets and lock desk teams who want to see every basis point, and we would love to show you how it works on your own pricing. Someone from our team will personally reach out shortly. A copy of what you sent is below for your records.</p>
                 </td></tr>
 
                 <!-- SUMMARY CARD. Build must HTML-escape every value; convert line breaks in the message to &lt;br&gt; after escaping. -->
@@ -396,7 +396,7 @@ function footerLink(href: string, label: string): string {
   return `<a href="${href}" style="${FOOTER_LINK_STYLE}">${label}</a>`;
 }
 
-const LENDER_FOOTER_HTML = [
+export const LENDER_FOOTER_HTML = [
   footerParagraph("Ratesboard is a product of Knowe LLC, a Delaware limited liability company."),
   footerParagraph("Knowe LLC, 611 South DuPont Highway, Suite 102, Dover, DE 19901"),
   footerParagraph(
@@ -419,7 +419,7 @@ const INTERNAL_FOOTER_HTML = footerParagraph(
   true,
 );
 
-const LENDER_FOOTER_TEXT = [
+export const LENDER_FOOTER_TEXT = [
   "Ratesboard is a product of Knowe LLC, a Delaware limited liability company.",
   "Knowe LLC, 611 South DuPont Highway, Suite 102, Dover, DE 19901",
   "This message confirms that we received your inquiry through the Ratesboard contact form. It is not an offer, quote, proposal, or commitment, and it does not create a customer relationship or any obligation for either party.",
@@ -559,7 +559,7 @@ function confirmationText(fields: FieldValues): string {
     "",
     `Hi ${fields.name},`,
     "",
-    "Thank you for reaching out. We are glad you are taking a look at Ratesboard, and a copy of what you sent is below for your records.",
+    "Thank you for taking the time to tell us about your team. It genuinely means a lot that you are considering Ratesboard. We built it for capital markets and lock desk teams who want to see every basis point, and we would love to show you how it works on your own pricing. Someone from our team will personally reach out shortly. A copy of what you sent is below for your records.",
     "",
     ...detailLines(fields),
     "",

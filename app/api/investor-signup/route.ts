@@ -12,6 +12,7 @@ import {
   respond,
   sendWithRetry,
 } from "@/lib/email-send";
+import { INVESTOR_THANK_YOU_SUBJECT, investorThankYouEmail } from "@/lib/investor-email";
 import { investorRows, parseInvestorRequest } from "@/lib/investor-signup";
 
 export const runtime = "nodejs";
@@ -19,9 +20,8 @@ export const dynamic = "force-dynamic";
 
 const allowRequest = createRateLimiter();
 
-// Sends one internal notification to the team inbox, with Reply-To set to the
-// investor. No confirmation email goes to the investor: the page shows what
-// happens next, and the team replies personally.
+// Sends an internal notification to the team inbox (Reply-To set to the
+// investor), then a thank-you email to the investor, as the contact form does.
 export async function POST(request: Request) {
   let body: unknown;
   try {
@@ -89,13 +89,32 @@ ${rows
     text,
   };
 
-  const result = await sendWithRetry(new Resend(apiKey), {
+  const resend = new Resend(apiKey);
+  const result = await sendWithRetry(resend, {
     payload,
     idempotencyKey: `investor-signup/${payloadKey(payload)}`,
   });
 
   if (result.error) {
     console.error("Investor sign up email failed", describeSendError(result.error));
+    return respond({ ok: false, error: SEND_FAILURE_MESSAGE }, 500);
+  }
+
+  const thanks = investorThankYouEmail(submission);
+  const thanksPayload: CreateEmailOptions = {
+    from: payload.from,
+    to: [submission.email],
+    subject: INVESTOR_THANK_YOU_SUBJECT,
+    html: thanks.html,
+    text: thanks.text,
+  };
+  const thanksResult = await sendWithRetry(resend, {
+    payload: thanksPayload,
+    idempotencyKey: `investor-thanks/${payloadKey(thanksPayload)}`,
+  });
+
+  if (thanksResult.error) {
+    console.error("Investor thank-you email failed", describeSendError(thanksResult.error));
     return respond({ ok: false, error: SEND_FAILURE_MESSAGE }, 500);
   }
 
