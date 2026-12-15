@@ -23,6 +23,7 @@ export function SiteFooter() {
           <Link href="/lock-desk">Lock desk</Link>
           <Link href="/lock-policy">Lock policy</Link>
           <Link href="/pricing">Pricing</Link>
+          <Link href="/investors">Investors</Link>
           <Link href="/contact">Contact</Link>
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Terms</Link>
