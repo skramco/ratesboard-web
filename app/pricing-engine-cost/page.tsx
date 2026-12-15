@@ -36,6 +36,10 @@ const faqs: GuideFaq[] = [
     a: `It depends on the vendor and its pricing model. Many vendors quote only after a sales call. Ratesboard publishes its price: ${formatBasisPoints(BASE_BP)} of locked volume, so $100 million locked in a month costs ${formatUsd(estimateMonthlyCost(100_000_000, false, false))}, capped at ${formatUsd(MONTHLY_PRICE_CAP)} a month.`,
   },
   {
+    q: "Why does Ratesboard charge on locked volume instead of per user?",
+    a: "Locking a loan is where Ratesboard's cost starts: it stores the full history of prices, LLPAs and eligibility behind every lock so post-lock changes stay accurate. So users, scenario pricing in the app and test or staging environments are not billed extra, and your bill rises and falls with your locked volume.",
+  },
+  {
     q: "Is a pricing engine priced per user or per loan?",
     a: "Both models exist, along with volume based pricing and flat platform fees. Per user pricing makes you pay for seats whether they lock loans or not. Volume based pricing ties the cost to the loans you actually lock.",
   },
@@ -81,7 +85,8 @@ export default function PricingEngineCostPage() {
       <h3>Volume based</h3>
       <p>
         You pay a share of the volume you lock, in basis points. Cost rises and falls with your
-        business, so a slow month costs less. This is how Ratesboard charges.
+        business, so a slow month costs less. This is how Ratesboard charges, and the next section
+        explains why.
       </p>
       <h3>Platform fee plus add-ons</h3>
       <p>
@@ -113,6 +118,36 @@ export default function PricingEngineCostPage() {
           invoice.
         </li>
       </ul>
+
+      <h2>Why Ratesboard charges on locked volume</h2>
+      <p>
+        The lock is where our real cost starts. To lock a loan and run every post-lock step, such as
+        relocks, extensions, float downs and program changes, Ratesboard stores the full history
+        behind that lock: every price, every LLPA and every eligibility result. Keeping that history
+        accurate is our job, so you can focus on closing the loan.
+      </p>
+      <p>That is why we price on locked volume instead of users:</p>
+      <ul>
+        <li>
+          <strong>No charge per user.</strong> Add every loan officer, analyst and manager you need.
+        </li>
+        <li>
+          <strong>No charge for scenarios.</strong> Pricing hypothetical scenarios in Ratesboard is
+          never billed. Only direct API access is an add-on.
+        </li>
+        <li>
+          <strong>No charge for extra environments.</strong> Testing and staging environments are
+          included.
+        </li>
+        <li>
+          <strong>No surprises.</strong> The price is published, and each loan is billed once, on the
+          initial lock.
+        </li>
+      </ul>
+      <p>
+        Your success in capturing the lock is our success. When volumes are up, we both win. When
+        volumes are down, your bill goes down too.
+      </p>
 
       <h2>What Ratesboard costs</h2>
       <p>
