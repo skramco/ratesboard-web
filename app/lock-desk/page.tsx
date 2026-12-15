@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ProductShot } from "@/components/ProductShot";
 import { SHOTS } from "@/lib/product-shots";
 
-export const metadata: Metadata = {
-  title: "Lock desk",
+export const metadata: Metadata = pageMetadata({
+  title: "Mortgage lock desk",
   description:
     "A lock desk built to protect every basis point: margin against target on every lock, automatic review triggers, approval chains for concessions, and granular margin to price sharper where you compete.",
-};
+  path: "/lock-desk",
+});
 
 const MINUS = "−";
 

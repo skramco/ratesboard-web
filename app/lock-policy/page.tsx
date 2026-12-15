@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ProductShot } from "@/components/ProductShot";
 import { SHOTS } from "@/lib/product-shots";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Lock policy",
   description:
     "Lock policy that protects margin: floats, initial locks, reprice, relock, extensions, program change, float downs, Overnight, price exceptions and desk operations, by channel.",
-};
+  path: "/lock-policy",
+});
 
 const areas = [
   {

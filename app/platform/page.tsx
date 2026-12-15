@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ProductShot } from "@/components/ProductShot";
 import { CONTACT_EMAIL } from "@/lib/constants";
 import { SHOTS } from "@/lib/product-shots";
 
-export const metadata: Metadata = {
-  title: "Product",
+export const metadata: Metadata = pageMetadata({
+  title: "Mortgage product and pricing engine (PPE)",
   description:
-    "Ratesboard product overview: rate sheet ingestion, pricing rules, channels, lock desk workflows, APIs and audit.",
-};
+    "Ratesboard is a mortgage product and pricing engine (PPE): rate sheet ingestion, pricing rules, eligibility, channels, lock desk workflows, APIs and audit.",
+  path: "/platform",
+});
 
 const pillars = [
   {
@@ -61,9 +63,9 @@ export default function PlatformPage() {
     <>
       <header className="page-header">
         <div className="container">
-          <h1>Product</h1>
+          <h1>Mortgage product and pricing engine</h1>
           <p>
-            Ratesboard is a mortgage pricing engine built for operational reality: multiple channels,
+            Ratesboard is a mortgage product and pricing engine (PPE) built for operational reality: multiple channels,
             changing sheets, desk approvals, and strict separation between customer-facing rates and
             internal margin.
           </p>

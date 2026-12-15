@@ -108,7 +108,7 @@ export default function HomePage() {
     <>
       <section className="home-hero">
         <div className="container home-hero__copy">
-          <span className="hero__eyebrow">Mortgage pricing engine and lock desk</span>
+          <span className="hero__eyebrow">Mortgage pricing engine (PPE) and lock desk</span>
           <h1>The pricing engine that shows its work.</h1>
           <p className="hero__lead">
             Ratesboard reads your investor and portfolio rate sheets, prices any loan scenario with AI, and
