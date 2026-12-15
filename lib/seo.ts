@@ -11,7 +11,8 @@ export const OG_IMAGE = {
 };
 
 /**
- * Every public page, for the sitemap. Add new pages here.
+ * Every public page except guides, for the sitemap. Add new pages here.
+ * Guides are listed in lib/guides.ts and added to the sitemap from there.
  * Priority and change frequency are hints to search engines, nothing more.
  */
 export const SITE_PAGES: {
@@ -25,6 +26,7 @@ export const SITE_PAGES: {
   { path: "/lock-policy", priority: 0.9, changeFrequency: "monthly" },
   { path: "/pricing", priority: 0.9, changeFrequency: "monthly" },
   { path: "/investors", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/guides", priority: 0.7, changeFrequency: "weekly" },
   { path: "/contact", priority: 0.7, changeFrequency: "yearly" },
   { path: "/privacy", priority: 0.2, changeFrequency: "yearly" },
   { path: "/terms", priority: 0.2, changeFrequency: "yearly" },

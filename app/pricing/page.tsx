@@ -19,6 +19,10 @@ const included = [
 
 const questions = [
   {
+    q: "Why charge on locked volume?",
+    a: "Locking a loan is where our cost starts. To lock it and run every post-lock step, we store the full history of prices, LLPAs and eligibility behind it, and keeping that history accurate is our job. So we do not charge for users, for pricing scenarios in Ratesboard (only direct API access is an add-on), or for test and staging environments. Your success in capturing the lock is our success: when volumes are up, we both win, and when volumes are down, your bill goes down too.",
+  },
+  {
     q: "What counts as locked volume?",
     a: "Locked volume is the dollar amount of loans locked in the month you are estimating. The calculator uses the figure you enter. What counts for billing is set in your agreement.",
   },
@@ -126,6 +130,28 @@ export default function PricingPage() {
               </Link>
             </article>
           </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <p className="section__eyebrow">Why locked volume</p>
+          <h2>Your success in capturing the lock is our success</h2>
+          <p className="section__intro">
+            Our real cost starts at the lock. To lock a loan and run every post-lock step, Ratesboard
+            stores the full history of prices, LLPAs and eligibility behind it. We keep that history
+            accurate, so you can focus on closing the loan.
+          </p>
+          <ul className="check-list check-list--light pricing-why">
+            <li>No charge per user</li>
+            <li>No charge for pricing scenarios in Ratesboard. Only direct API access is an add-on.</li>
+            <li>No charge for test or staging environments</li>
+            <li>A published price, billed once per loan on the initial lock</li>
+          </ul>
+          <p className="section__intro">
+            When volumes are up, we both win. When volumes are down, your bill goes down too.{" "}
+            <Link href="/pricing-engine-cost">How pricing engines are priced</Link>.
+          </p>
         </div>
       </section>
 

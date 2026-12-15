@@ -8,6 +8,7 @@ const navLinks = [
   { href: "/lock-desk", label: "Lock desk" },
   { href: "/lock-policy", label: "Lock policy" },
   { href: "/pricing", label: "Pricing" },
+  { href: "/guides", label: "Guides" },
   { href: "/contact", label: "Contact" },
 ];
 
