@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { PricingCalculator } from "@/components/PricingCalculator";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Pricing",
   description:
     "Ratesboard platform pricing starts at 0.5 bp of locked volume. Starter is free for 30 days.",
-};
+  path: "/pricing",
+});
 
 const included = [
   "Unlimited investors",

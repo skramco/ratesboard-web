@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ContactForm } from "@/components/ContactForm";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "Request a Ratesboard demo or contact our team.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Request a demo",
+  description: "Request a demo of Ratesboard, the mortgage pricing engine and lock desk, or contact our team.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

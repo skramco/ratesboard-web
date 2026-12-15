@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
   description:
     "How Knowe LLC collects, uses, and shares information on the Ratesboard marketing website.",
-};
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (

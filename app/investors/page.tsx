@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { InvestorSignupForm } from "@/components/InvestorSignupForm";
 import "./investors.css";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "For correspondent investors",
   description:
     "Join Ratesboard as a correspondent investor at no cost. Your rate sheet, seller guide and lock policy go into the engine, so sellers price and qualify your loans exactly as you publish them.",
-};
+  path: "/investors",
+});
 
 const bestEx = [
   { name: "Your company", rate: "6.250%", price: "101.125", diff: "0.000", you: true },
