@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GuideArticle, type GuideFaq } from "@/components/GuideArticle";
+import { HedgeFlowDiagram, PullThroughDiagram } from "@/components/GuideFigures";
 import { HedgeRoadmap } from "@/components/HedgeRoadmap";
 import { guideFor } from "@/lib/guides";
 import { pageMetadata } from "@/lib/seo";
@@ -54,14 +55,16 @@ export default function MortgagePipelineHedgingPage() {
         When a lender issues an <strong>interest rate lock commitment</strong> (IRLC), it promises a
         borrower a rate and price for a set number of days. Until the loan is sold, the lender owns
         the change in its value. If rates rise after the lock, the loan is worth less to investors
-        than the price the lender promised. Across a pipeline of locks, a small rate move can erase a
-        month of margin.
+        than the price the lender promised. Across a pipeline of locks, a small rate move can erase
+        a month of margin.
       </p>
       <p>
         On <Link href="/best-efforts-vs-mandatory">best efforts</Link>, the investor takes this risk
         the moment the loan is locked with them. On mandatory delivery, the lender keeps it, and
         hedging is how it manages it.
       </p>
+
+      <PullThroughDiagram />
 
       <h2>How the hedge works</h2>
       <p>
@@ -97,8 +100,8 @@ export default function MortgagePipelineHedgingPage() {
         </li>
         <li>
           <strong>Duration and convexity:</strong> how fast the pipeline&apos;s value moves with
-          rates, and how that speed changes as rates move. Locks behave differently from TBAs because
-          borrowers walk away when rates fall.
+          rates, and how that speed changes as rates move. Locks behave differently from TBAs
+          because borrowers walk away when rates fall.
         </li>
         <li>
           <strong>Rate shock:</strong> the pipeline and hedge gain or loss for a set move in rates,
@@ -164,18 +167,21 @@ export default function MortgagePipelineHedgingPage() {
         </table>
       </div>
       <p>
-        When the two systems do not talk, the head of capital markets moves between screens,
-        re-keys locks and finds out about fallout late. That gap is where{" "}
+        When the two systems do not talk, the head of capital markets moves between screens, re-keys
+        locks and finds out about fallout late. That gap is where{" "}
         <Link href="/margin-leakage">margin leakage</Link> lives.
       </p>
 
       <HedgeRoadmap only={[2, 3, 0, 9]} />
 
+      <HedgeFlowDiagram />
+
       <h2>Where to go next</h2>
       <p>
         If you sell on best efforts today, read{" "}
         <Link href="/best-efforts-to-mandatory">moving from best efforts to mandatory</Link>. If you
-        hedge already, read <Link href="/pricing-to-mandatory">pricing to mandatory execution</Link>.
+        hedge already, read <Link href="/pricing-to-mandatory">pricing to mandatory execution</Link>
+        .
       </p>
     </GuideArticle>
   );

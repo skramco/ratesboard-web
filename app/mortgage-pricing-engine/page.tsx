@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GuideArticle, type GuideFaq } from "@/components/GuideArticle";
+import { GuideShot } from "@/components/GuideFigures";
 import { guideFor } from "@/lib/guides";
 import { pageMetadata } from "@/lib/seo";
 
@@ -17,11 +18,36 @@ const MINUS = "−";
 
 /** Illustrative only. Price in points; adjustments in points and basis points. */
 const sample = [
-  { line: "Base price, 30-year fixed at 6.250%", source: "Investor rate sheet", pts: "101.250", bp: "" },
-  { line: "Credit score 740 to 759, LTV 80 to 85", source: "LLPA grid", pts: `${MINUS}0.375`, bp: `${MINUS}37.5` },
-  { line: "Loan amount $400k to $500k", source: "Investor adjustment", pts: "+0.125", bp: "+12.5" },
-  { line: "45-day lock", source: "Lock period adjustment", pts: `${MINUS}0.125`, bp: `${MINUS}12.5` },
-  { line: "Retail margin", source: "Lender pricing policy", pts: `${MINUS}0.750`, bp: `${MINUS}75.0` },
+  {
+    line: "Base price, 30-year fixed at 6.250%",
+    source: "Investor rate sheet",
+    pts: "101.250",
+    bp: "",
+  },
+  {
+    line: "Credit score 740 to 759, LTV 80 to 85",
+    source: "LLPA grid",
+    pts: `${MINUS}0.375`,
+    bp: `${MINUS}37.5`,
+  },
+  {
+    line: "Loan amount $400k to $500k",
+    source: "Investor adjustment",
+    pts: "+0.125",
+    bp: "+12.5",
+  },
+  {
+    line: "45-day lock",
+    source: "Lock period adjustment",
+    pts: `${MINUS}0.125`,
+    bp: `${MINUS}12.5`,
+  },
+  {
+    line: "Retail margin",
+    source: "Lender pricing policy",
+    pts: `${MINUS}0.750`,
+    bp: `${MINUS}75.0`,
+  },
 ];
 
 const faqs: GuideFaq[] = [
@@ -81,9 +107,9 @@ export default function MortgagePricingEnginePage() {
           more. Products the loan does not fit drop out.
         </li>
         <li>
-          <strong>Applies adjustments.</strong> For each eligible product it finds the base price for
-          each rate and applies loan level price adjustments (LLPAs), investor adjustments and lock
-          period adjustments.
+          <strong>Applies adjustments.</strong> For each eligible product it finds the base price
+          for each rate and applies loan level price adjustments (LLPAs), investor adjustments and
+          lock period adjustments.
         </li>
         <li>
           <strong>Adds the lender&apos;s margin.</strong> The lender&apos;s own pricing policy sets
@@ -100,10 +126,17 @@ export default function MortgagePricingEnginePage() {
         </li>
       </ol>
 
+      <GuideShot shot="priceALoanTray">
+        <strong>A real price in Ratesboard.</strong> The rate ladder for one loan, with the Review
+        pricing tray open on the chosen rate: the rate sheet it came from and every adjustment from
+        base price to final price. Sample data.
+      </GuideShot>
+
       <h2>How a price is built: an example</h2>
       <p>
         Every final price is a base price plus a stack of adjustments. The example below is
-        illustrative, not a real quote, but it shows the shape of what a PPE calculates for each rate.
+        illustrative, not a real quote, but it shows the shape of what a PPE calculates for each
+        rate.
       </p>
       <div className="guide-table-wrap">
         <table className="guide-table">
@@ -111,8 +144,12 @@ export default function MortgagePricingEnginePage() {
             <tr>
               <th scope="col">Line</th>
               <th scope="col">Source</th>
-              <th scope="col" className="num">Points</th>
-              <th scope="col" className="num">bp</th>
+              <th scope="col" className="num">
+                Points
+              </th>
+              <th scope="col" className="num">
+                bp
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -135,8 +172,8 @@ export default function MortgagePricingEnginePage() {
         </table>
       </div>
       <p className="guide-caption">
-        Illustrative numbers. A price above 100 is a credit to the borrower; below 100 is a cost. One
-        basis point (bp) is 0.01 points.
+        Illustrative numbers. A price above 100 is a credit to the borrower; below 100 is a cost.
+        One basis point (bp) is 0.01 points.
       </p>
       <p>
         Many engines show only the final price and a short list of adjustments. Ratesboard shows
@@ -198,8 +235,8 @@ export default function MortgagePricingEnginePage() {
       </p>
       <h3>Lock desk and lock policy</h3>
       <p>
-        Pricing is only half the job. The lock desk needs margin against target on every lock, review
-        triggers and approval chains for concessions. Read about{" "}
+        Pricing is only half the job. The lock desk needs margin against target on every lock,
+        review triggers and approval chains for concessions. Read about{" "}
         <Link href="/lock-policy">lock policy in Ratesboard</Link>.
       </p>
       <h3>How the engine is priced</h3>
@@ -212,9 +249,9 @@ export default function MortgagePricingEnginePage() {
 
       <div className="guide-callout">
         <p>
-          <strong>Ratesboard is a mortgage pricing engine that shows its work.</strong> It prices any
-          scenario with AI, lists every basis point behind the final price, and includes the lock desk
-          and lock policy. Its price is public: from 0.5 bp of locked volume.{" "}
+          <strong>Ratesboard is a mortgage pricing engine that shows its work.</strong> It prices
+          any scenario with AI, lists every basis point behind the final price, and includes the
+          lock desk and lock policy. Its price is public: from 0.5 bp of locked volume.{" "}
           <Link href="/platform">See the product</Link>.
         </p>
       </div>

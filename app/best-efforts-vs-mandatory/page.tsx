@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GuideArticle, type GuideFaq } from "@/components/GuideArticle";
+import { ExecutionCompareDiagram } from "@/components/GuideFigures";
 import { guideFor } from "@/lib/guides";
 import { pageMetadata } from "@/lib/seo";
 
@@ -71,9 +72,9 @@ export default function BestEffortsVsMandatoryPage() {
       <h2>The short answer</h2>
       <p>
         On <strong>best efforts</strong>, the lender delivers a loan only if it closes, and the
-        investor carries the risk. On <strong>mandatory</strong>, the lender commits to deliver, keeps
-        the risk, hedges it, and earns a better price for doing so. Many lenders start on best efforts
-        and move to mandatory as volume and capital grow.
+        investor carries the risk. On <strong>mandatory</strong>, the lender commits to deliver,
+        keeps the risk, hedges it, and earns a better price for doing so. Many lenders start on best
+        efforts and move to mandatory as volume and capital grow.
       </p>
 
       <h2>Side by side</h2>
@@ -100,13 +101,15 @@ export default function BestEffortsVsMandatoryPage() {
         </table>
       </div>
 
+      <ExecutionCompareDiagram />
+
       <h2>Where the extra price comes from</h2>
       <p>
-        A best efforts investor takes on two risks: rates moving before the loan closes, and the loan
-        not closing at all. It hedges those risks itself and charges for them in the best efforts
-        price. A lender on mandatory takes those risks back and keeps the difference, along with the
-        ability to choose how and to whom it sells: bulk, flow, agency cash window or its own MBS
-        pools, where <Link href="/spec-pool-pay-ups">spec pay-ups</Link> and{" "}
+        A best efforts investor takes on two risks: rates moving before the loan closes, and the
+        loan not closing at all. It hedges those risks itself and charges for them in the best
+        efforts price. A lender on mandatory takes those risks back and keeps the difference, along
+        with the ability to choose how and to whom it sells: bulk, flow, agency cash window or its
+        own MBS pools, where <Link href="/spec-pool-pay-ups">spec pay-ups</Link> and{" "}
         <Link href="/buy-up-buy-down">buy-up and buy-down</Link> choices add more.
       </p>
 
@@ -117,8 +120,8 @@ export default function BestEffortsVsMandatoryPage() {
           costs. See <Link href="/pull-through">pull-through and fallout</Link>.
         </li>
         <li>
-          <strong>Loose lock policy.</strong> Free relocks, extensions and float downs move the hedge
-          and nobody pays for it.
+          <strong>Loose lock policy.</strong> Free relocks, extensions and float downs move the
+          hedge and nobody pays for it.
         </li>
         <li>
           <strong>Systems that do not talk.</strong> Locks re-keyed into the hedge system late or
@@ -135,10 +138,10 @@ export default function BestEffortsVsMandatoryPage() {
 
       <h2>Making the move</h2>
       <p>
-        Read <Link href="/best-efforts-to-mandatory">moving from best efforts to mandatory</Link> for
-        a step by step transition, and{" "}
-        <Link href="/mortgage-pipeline-hedging">mortgage pipeline hedging 101</Link> for how the hedge
-        works.
+        Read <Link href="/best-efforts-to-mandatory">moving from best efforts to mandatory</Link>{" "}
+        for a step by step transition, and{" "}
+        <Link href="/mortgage-pipeline-hedging">mortgage pipeline hedging 101</Link> for how the
+        hedge works.
       </p>
     </GuideArticle>
   );

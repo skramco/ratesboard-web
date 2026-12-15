@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GuideArticle, type GuideFaq } from "@/components/GuideArticle";
+import { GuideShot } from "@/components/GuideFigures";
 import { guideFor } from "@/lib/guides";
 import {
   ADDON_BP,
@@ -90,9 +91,9 @@ export default function PricingEngineCostPage() {
       </p>
       <h3>Platform fee plus add-ons</h3>
       <p>
-        A base fee covers the engine, and modules such as the lock desk, API access, LOS integration,
-        extra investors or extra environments are priced on top. Total the modules you actually need
-        before you compare.
+        A base fee covers the engine, and modules such as the lock desk, API access, LOS
+        integration, extra investors or extra environments are priced on top. Total the modules you
+        actually need before you compare.
       </p>
 
       <h2>Costs that sit outside the license</h2>
@@ -140,8 +141,8 @@ export default function PricingEngineCostPage() {
           included.
         </li>
         <li>
-          <strong>No surprises.</strong> The price is published, and each loan is billed once, on the
-          initial lock.
+          <strong>No surprises.</strong> The price is published, and each loan is billed once, on
+          the initial lock.
         </li>
       </ul>
       <p>
@@ -149,10 +150,16 @@ export default function PricingEngineCostPage() {
         volumes are down, your bill goes down too.
       </p>
 
+      <GuideShot shot="lockConfirmation">
+        <strong>Billing starts here.</strong> Ratesboard charges on locked volume, so the cost
+        begins at the lock confirmation, when the work of storing the full price history starts.
+        Sample data.
+      </GuideShot>
+
       <h2>What Ratesboard costs</h2>
       <p>
-        Ratesboard charges {formatBasisPoints(BASE_BP)} of locked volume for the platform. API access
-        and LOS Integrations each add {formatBasisPoints(ADDON_BP)}, so the rate with both is{" "}
+        Ratesboard charges {formatBasisPoints(BASE_BP)} of locked volume for the platform. API
+        access and LOS Integrations each add {formatBasisPoints(ADDON_BP)}, so the rate with both is{" "}
         {formatBasisPoints(FULL_BP)}. The monthly bill is capped at {formatUsd(MONTHLY_PRICE_CAP)},
         and each loan is billed once, on the initial lock.
       </p>

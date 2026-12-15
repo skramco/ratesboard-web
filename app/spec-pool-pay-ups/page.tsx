@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GuideArticle, type GuideFaq } from "@/components/GuideArticle";
+import { PayUpDiagram } from "@/components/GuideFigures";
 import { HedgeRoadmap } from "@/components/HedgeRoadmap";
 import { guideFor } from "@/lib/guides";
 import { pageMetadata } from "@/lib/seo";
@@ -39,11 +40,13 @@ export default function SpecPoolPayUpsPage() {
       <h2>What a pay-up is</h2>
       <p>
         Most agency loans are sold into generic <strong>TBA</strong> pools. A{" "}
-        <strong>specified pool</strong> (spec pool) is built from loans with a shared trait that makes
-        them prepay more slowly, and MBS investors pay a premium over TBA for it: the{" "}
+        <strong>specified pool</strong> (spec pool) is built from loans with a shared trait that
+        makes them prepay more slowly, and MBS investors pay a premium over TBA for it: the{" "}
         <strong>pay-up</strong>. Pay-ups change with the market and are usually larger on higher
         coupons, where early prepayment costs the investor most.
       </p>
+
+      <PayUpDiagram />
 
       <h2>Traits that can earn a pay-up</h2>
       <ul>
@@ -56,7 +59,8 @@ export default function SpecPoolPayUpsPage() {
           prepayment history.
         </li>
         <li>
-          <strong>High LTV or lower credit score:</strong> borrowers who find it harder to refinance.
+          <strong>High LTV or lower credit score:</strong> borrowers who find it harder to
+          refinance.
         </li>
         <li>
           <strong>Investor property and second homes:</strong> loans that historically prepay more
@@ -70,18 +74,18 @@ export default function SpecPoolPayUpsPage() {
 
       <h2>Pool allocation</h2>
       <p>
-        Pay-ups are captured in <strong>pool allocation</strong>: deciding which closed loans go into
-        which pools. A loan with a pay-up trait that lands in a generic TBA pool gives the pay-up
-        away. Allocation also has to fill TBA commitments and respect limits, such as how much{" "}
-        <Link href="/mortgage-price-components">high balance</Link> a pool can hold.
+        Pay-ups are captured in <strong>pool allocation</strong>: deciding which closed loans go
+        into which pools. A loan with a pay-up trait that lands in a generic TBA pool gives the
+        pay-up away. Allocation also has to fill TBA commitments and respect limits, such as how
+        much <Link href="/mortgage-price-components">high balance</Link> a pool can hold.
       </p>
 
       <h2>Pricing the pay-up into the loan</h2>
       <p>
-        If the pay-up only appears at sale, it is profit the lender could not use to compete. Pricing
-        part of it into the loan officer&apos;s rate wins loans with pay-up traits, and holding the
-        rest keeps margin. Either way, tracking the pay-up from lock to sale shows whether it was
-        actually captured. A pay-up priced in and not captured is{" "}
+        If the pay-up only appears at sale, it is profit the lender could not use to compete.
+        Pricing part of it into the loan officer&apos;s rate wins loans with pay-up traits, and
+        holding the rest keeps margin. Either way, tracking the pay-up from lock to sale shows
+        whether it was actually captured. A pay-up priced in and not captured is{" "}
         <Link href="/margin-leakage">leakage</Link>.
       </p>
 

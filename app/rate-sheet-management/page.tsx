@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GuideArticle, type GuideFaq } from "@/components/GuideArticle";
+import { RateSheetFlowDiagram, GuideShot } from "@/components/GuideFigures";
 import { guideFor } from "@/lib/guides";
 import { pageMetadata } from "@/lib/seo";
 
@@ -61,6 +62,8 @@ export default function RateSheetManagementPage() {
         </li>
       </ul>
 
+      <RateSheetFlowDiagram />
+
       <h2>Why it is hard</h2>
       <p>
         Every investor formats its sheet differently, and formats change without notice. A mapping
@@ -92,11 +95,16 @@ export default function RateSheetManagementPage() {
         </li>
       </ol>
 
+      <GuideShot shot="priceALoanTrayPanel">
+        <strong>Every price names its sheet.</strong> The Review pricing tray shows the rate sheet a
+        price came from, next to the full breakdown. Sample data.
+      </GuideShot>
+
       <h2>Rate sheets and the lock desk</h2>
       <p>
-        Sheet timing matters at the lock. Ratesboard can stop a lock for review when the market moved
-        since the sheet was published, or when an investor has pricing on hold or a newer sheet is
-        received but not yet live. Read more about the{" "}
+        Sheet timing matters at the lock. Ratesboard can stop a lock for review when the market
+        moved since the sheet was published, or when an investor has pricing on hold or a newer
+        sheet is received but not yet live. Read more about the{" "}
         <Link href="/lock-desk">lock desk</Link>.
       </p>
 

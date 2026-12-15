@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GuideArticle, type GuideFaq } from "@/components/GuideArticle";
+import { LeakageDiagram, GuideShot } from "@/components/GuideFigures";
 import { HedgeRoadmap } from "@/components/HedgeRoadmap";
 import { guideFor } from "@/lib/guides";
 import { formatUsd } from "@/lib/pricing";
@@ -25,7 +26,8 @@ function volumeLabel(v: number): string {
 const sources = [
   {
     name: "Concessions",
-    where: "Price exceptions granted without limits, or approved at the full ask when a smaller counter would have won the loan.",
+    where:
+      "Price exceptions granted without limits, or approved at the full ask when a smaller counter would have won the loan.",
     today: "Approval chains with bp and dollar limits, and counters",
   },
   {
@@ -35,7 +37,8 @@ const sources = [
   },
   {
     name: "Stale prices",
-    where: "Locks taken on a sheet the market has already moved past, or after an investor put pricing on hold.",
+    where:
+      "Locks taken on a sheet the market has already moved past, or after an investor put pricing on hold.",
     today: "Review triggers for market moves and investor holds",
   },
   {
@@ -45,17 +48,20 @@ const sources = [
   },
   {
     name: "Best execution misses",
-    where: "Loans sold to an investor that was not best ex on the day, or priced off a sheet that was not the best available.",
+    where:
+      "Loans sold to an investor that was not best ex on the day, or priced off a sheet that was not the best available.",
     today: "Every investor priced line by line",
   },
   {
     name: "Pair-offs and fallout",
-    where: "Hedges sized to locks that never close, and pair-off costs that never make it back into pricing.",
+    where:
+      "Hedges sized to locks that never close, and pair-off costs that never make it back into pricing.",
     today: null,
   },
   {
     name: "Unpriced pay-ups",
-    where: "Spec pool pay-ups, buy-up and buy-down choices, and servicing value the lender earns on sale but never reflects in its price, so it loses deals it could have won.",
+    where:
+      "Spec pool pay-ups, buy-up and buy-down choices, and servicing value the lender earns on sale but never reflects in its price, so it loses deals it could have won.",
     today: null,
   },
   {
@@ -122,7 +128,11 @@ export default function MarginLeakagePage() {
           </tbody>
         </table>
       </div>
-      <p className="guide-caption">Lost margin per year. One basis point is 0.01% of loan amount.</p>
+      <p className="guide-caption">
+        Lost margin per year. One basis point is 0.01% of loan amount.
+      </p>
+
+      <LeakageDiagram />
 
       <h2>Where basis points leak</h2>
       <div className="guide-table-wrap">
@@ -148,6 +158,11 @@ export default function MarginLeakagePage() {
         </table>
       </div>
 
+      <GuideShot shot="lockDeskDetail">
+        <strong>Concessions in plain sight.</strong> On the lock desk, each lock shows its margin
+        against the set margin, so a concession is approved on purpose or not at all. Sample data.
+      </GuideShot>
+
       <h2>How to stop it</h2>
       <ol>
         <li>
@@ -156,12 +171,12 @@ export default function MarginLeakagePage() {
           <Link href="/lock-desk">lock desk</Link>.
         </li>
         <li>
-          <strong>Put limits on concessions.</strong> Route exceptions through an approval chain with
-          bp and dollar limits, and let approvers counter.
+          <strong>Put limits on concessions.</strong> Route exceptions through an approval chain
+          with bp and dollar limits, and let approvers counter.
         </li>
         <li>
-          <strong>Price lock policy events at their real cost.</strong> Relocks, extensions and float
-          downs cost the hedge. See <Link href="/lock-policy">lock policy</Link>.
+          <strong>Price lock policy events at their real cost.</strong> Relocks, extensions and
+          float downs cost the hedge. See <Link href="/lock-policy">lock policy</Link>.
         </li>
         <li>
           <strong>Stop locks on stale prices</strong> when the market moves past the sheet or an
@@ -173,8 +188,8 @@ export default function MarginLeakagePage() {
           <Link href="/mortgage-price-components">components of a mortgage price</Link>.
         </li>
         <li>
-          <strong>Connect the pricing engine and the hedge,</strong> so every lock and fallout reaches
-          your hedge provider without re-keying.
+          <strong>Connect the pricing engine and the hedge,</strong> so every lock and fallout
+          reaches your hedge provider without re-keying.
         </li>
       </ol>
 

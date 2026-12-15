@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GuideArticle, type GuideFaq } from "@/components/GuideArticle";
+import { PullThroughDiagram, GuideShot } from "@/components/GuideFigures";
 import { HedgeRoadmap } from "@/components/HedgeRoadmap";
 import { guideFor } from "@/lib/guides";
 import { pageMetadata } from "@/lib/seo";
@@ -49,10 +50,12 @@ export default function PullThroughPage() {
           denied or leaves for another lender.
         </li>
         <li>
-          <strong>Soft fallout:</strong> the loan funds, but on worse terms for the lender, such as a
-          renegotiated rate.
+          <strong>Soft fallout:</strong> the loan funds, but on worse terms for the lender, such as
+          a renegotiated rate.
         </li>
       </ul>
+
+      <PullThroughDiagram />
 
       <h2>What moves pull-through</h2>
       <ul>
@@ -69,8 +72,8 @@ export default function PullThroughPage() {
           refinances.
         </li>
         <li>
-          <strong>Channel and source:</strong> retail, wholesale and lead sources behave differently,
-          as can branches and loan officers.
+          <strong>Channel and source:</strong> retail, wholesale and lead sources behave
+          differently, as can branches and loan officers.
         </li>
         <li>
           <strong>Lock policy:</strong> when you allow locks, how long, and how relocks, extensions
@@ -81,9 +84,9 @@ export default function PullThroughPage() {
       <h2>How it is measured and forecast</h2>
       <p>
         Hedge providers model pull-through from lock history: every lock, every status change and
-        every outcome, grouped by stage, purpose, channel and how far the market moved since the lock.
-        The model is only as good as the lock data. Missing status changes and re-keyed locks make it
-        worse.
+        every outcome, grouped by stage, purpose, channel and how far the market moved since the
+        lock. The model is only as good as the lock data. Missing status changes and re-keyed locks
+        make it worse.
       </p>
 
       <h2>How lock policy moves fallout</h2>
@@ -94,11 +97,16 @@ export default function PullThroughPage() {
         loan milestones are missing, and sets lock policy by channel.
       </p>
 
+      <GuideShot shot="pipeline">
+        <strong>The pipeline, lock by lock.</strong> Saved scenarios, floating loans and locks with
+        product, rate, price, lock term and end date. Sample data.
+      </GuideShot>
+
       <h2>The pricing engine&apos;s role</h2>
       <p>
-        The pricing engine holds the cleanest record of every lock, its terms and every change. Sending
-        that to the hedge provider as it happens, instead of in a nightly file or by hand, is the
-        simplest way to improve the pull-through model.
+        The pricing engine holds the cleanest record of every lock, its terms and every change.
+        Sending that to the hedge provider as it happens, instead of in a nightly file or by hand,
+        is the simplest way to improve the pull-through model.
       </p>
 
       <HedgeRoadmap only={[3, 9, 2]} />

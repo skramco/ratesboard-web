@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GuideArticle, type GuideFaq } from "@/components/GuideArticle";
+import { BuyUpDownDiagram } from "@/components/GuideFigures";
 import { HedgeRoadmap } from "@/components/HedgeRoadmap";
 import { guideFor } from "@/lib/guides";
 import { pageMetadata } from "@/lib/seo";
@@ -66,20 +67,23 @@ export default function BuyUpBuyDownPage() {
         and any <Link href="/spec-pool-pay-ups">spec pay-up</Link>.
       </p>
 
+      <BuyUpDownDiagram />
+
       <h2>Why it is a leakage point</h2>
       <p>
-        A lender that applies one default choice to every loan, or works it out only at pooling time,
-        leaves basis points behind on the loans where another choice paid more. And if the best
-        choice is not reflected in the loan officer&apos;s price, it cannot help win the loan. See{" "}
-        <Link href="/margin-leakage">margin leakage</Link>.
+        A lender that applies one default choice to every loan, or works it out only at pooling
+        time, leaves basis points behind on the loans where another choice paid more. And if the
+        best choice is not reflected in the loan officer&apos;s price, it cannot help win the loan.
+        See <Link href="/margin-leakage">margin leakage</Link>.
       </p>
 
       <h2>In the price</h2>
       <p>
         Pricing to mandatory execution means running the comparison at quote time and showing the
         chosen buy-up or buy-down as its own line in the price breakdown, next to guarantee fee and
-        servicing value. See <Link href="/pricing-to-mandatory">pricing to mandatory execution</Link>{" "}
-        and <Link href="/mortgage-price-components">components of a mortgage price</Link>.
+        servicing value. See{" "}
+        <Link href="/pricing-to-mandatory">pricing to mandatory execution</Link> and{" "}
+        <Link href="/mortgage-price-components">components of a mortgage price</Link>.
       </p>
 
       <HedgeRoadmap only={[4, 8, 0]} />

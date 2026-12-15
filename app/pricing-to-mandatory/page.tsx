@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GuideArticle, type GuideFaq } from "@/components/GuideArticle";
+import { HedgeFlowDiagram } from "@/components/GuideFigures";
 import { HedgeRoadmap } from "@/components/HedgeRoadmap";
 import { guideFor } from "@/lib/guides";
 import { pageMetadata } from "@/lib/seo";
@@ -38,11 +39,11 @@ export default function PricingToMandatoryPage() {
     >
       <h2>The gap</h2>
       <p>
-        A lender that moves to <Link href="/best-efforts-vs-mandatory">mandatory delivery</Link> earns
-        more on each loan. But if its loan officers still quote off best efforts sheets, the extra
-        value appears only as gain on sale after the fact. It cannot be used to win a competitive
-        loan, and it cannot be checked against what the loan was supposed to earn. That is{" "}
-        <Link href="/margin-leakage">leakage</Link> in both directions: deals lost for lack of
+        A lender that moves to <Link href="/best-efforts-vs-mandatory">mandatory delivery</Link>{" "}
+        earns more on each loan. But if its loan officers still quote off best efforts sheets, the
+        extra value appears only as gain on sale after the fact. It cannot be used to win a
+        competitive loan, and it cannot be checked against what the loan was supposed to earn. That
+        is <Link href="/margin-leakage">leakage</Link> in both directions: deals lost for lack of
         price, and margin nobody can trace.
       </p>
 
@@ -67,10 +68,12 @@ export default function PricingToMandatoryPage() {
         <li>Your margin, by channel, branch, product or loan officer</li>
       </ul>
       <p>
-        The result is a price that reflects the lender&apos;s real execution, with every component on
-        its own line. See <Link href="/mortgage-price-components">components of a mortgage price</Link>
-        .
+        The result is a price that reflects the lender&apos;s real execution, with every component
+        on its own line. See{" "}
+        <Link href="/mortgage-price-components">components of a mortgage price</Link>.
       </p>
+
+      <HedgeFlowDiagram />
 
       <h2>Pricing to the hedge provider</h2>
       <p>
@@ -89,9 +92,9 @@ export default function PricingToMandatoryPage() {
 
       <h2>What stays the same</h2>
       <p>
-        The hedge advisor still models pull-through, sizes the hedge, executes trades and runs mark to
-        market. Pricing to mandatory does not replace that work. It feeds it better data and puts its
-        results in the price.
+        The hedge advisor still models pull-through, sizes the hedge, executes trades and runs mark
+        to market. Pricing to mandatory does not replace that work. It feeds it better data and puts
+        its results in the price.
       </p>
 
       <HedgeRoadmap only={[0, 1, 2, 3, 4, 7, 8]} />

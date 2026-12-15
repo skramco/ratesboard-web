@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GuideArticle, type GuideFaq } from "@/components/GuideArticle";
+import { ExecutionCompareDiagram, HedgeFlowDiagram } from "@/components/GuideFigures";
 import { HedgeRoadmap } from "@/components/HedgeRoadmap";
 import { guideFor } from "@/lib/guides";
 import { pageMetadata } from "@/lib/seo";
@@ -51,8 +52,8 @@ export default function BestEffortsToMandatoryPage() {
           <strong>Volume:</strong> enough steady locks to fill TBA and loan sale commitments.
         </li>
         <li>
-          <strong>Capital and warehouse:</strong> room to hold loans and absorb hedge margin calls and
-          mark to market swings.
+          <strong>Capital and warehouse:</strong> room to hold loans and absorb hedge margin calls
+          and mark to market swings.
         </li>
         <li>
           <strong>Approvals:</strong> investor and agency approvals for the ways you plan to sell.
@@ -70,24 +71,26 @@ export default function BestEffortsToMandatoryPage() {
         </li>
       </ul>
 
+      <ExecutionCompareDiagram />
+
       <h2>Step by step</h2>
       <ol>
         <li>
           <strong>Choose a hedge advisor.</strong> Independent hedge providers model pull-through,
-          size and execute the hedge, run daily mark to market and advise on loan sales. Ask how they
-          get lock data from your pricing engine.
+          size and execute the hedge, run daily mark to market and advise on loan sales. Ask how
+          they get lock data from your pricing engine.
         </li>
         <li>
-          <strong>Clean up lock data.</strong> Every lock, change, extension and fallout needs to reach
-          the hedge accurately and on time.
+          <strong>Clean up lock data.</strong> Every lock, change, extension and fallout needs to
+          reach the hedge accurately and on time.
         </li>
         <li>
-          <strong>Tighten lock policy.</strong> Price relocks, extensions and float downs. Stop locks
-          on stale prices.
+          <strong>Tighten lock policy.</strong> Price relocks, extensions and float downs. Stop
+          locks on stale prices.
         </li>
         <li>
-          <strong>Start with a slice.</strong> Move one product or a share of volume to mandatory and
-          keep the rest best efforts. Compare execution loan by loan.
+          <strong>Start with a slice.</strong> Move one product or a share of volume to mandatory
+          and keep the rest best efforts. Compare execution loan by loan.
         </li>
         <li>
           <strong>Put the better execution into the price.</strong> Once mandatory pays more, let it
@@ -99,6 +102,8 @@ export default function BestEffortsToMandatoryPage() {
           costs every month. See <Link href="/margin-leakage">margin leakage</Link>.
         </li>
       </ol>
+
+      <HedgeFlowDiagram />
 
       <h2>How the pricing engine helps</h2>
       <p>

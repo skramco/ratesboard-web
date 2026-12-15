@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GuideArticle, type GuideFaq } from "@/components/GuideArticle";
+import { GuideShot } from "@/components/GuideFigures";
 import { guideFor } from "@/lib/guides";
 import { pageMetadata } from "@/lib/seo";
 
@@ -54,8 +55,8 @@ export default function WholesalePricingEnginePage() {
       <h3>Margin where you compete</h3>
       <p>
         Broker channels are price sensitive. Set margin by channel, branch, investor, product or
-        loan officer, tighten it where you compete and hold it everywhere else. Each layer is
-        its own line in the price breakdown.
+        loan officer, tighten it where you compete and hold it everywhere else. Each layer is its
+        own line in the price breakdown.
       </p>
       <h3>Clear prices for brokers, private economics for you</h3>
       <p>
@@ -79,6 +80,11 @@ export default function WholesalePricingEnginePage() {
         Pricing and lock operations are available by API, so your broker portal or custom apps use
         the same engine as your own team.
       </p>
+
+      <GuideShot shot="reviewAndLock">
+        <strong>Review before you lock.</strong> Rate, final price, loan officer comp and borrower
+        payment on one screen, with the price breakdown. Sample data.
+      </GuideShot>
 
       <h2>What to ask a vendor</h2>
       <ul>

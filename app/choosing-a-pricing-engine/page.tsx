@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GuideArticle, type GuideFaq } from "@/components/GuideArticle";
+import { GuideShot } from "@/components/GuideFigures";
 import { guideFor } from "@/lib/guides";
 import { pageMetadata } from "@/lib/seo";
 
@@ -98,8 +99,9 @@ export default function ChoosingAPricingEnginePage() {
       <p>
         Lenders change their <strong>product and pricing engine</strong> (PPE) for a handful of
         reasons: prices that loan officers cannot explain, slow rate sheet updates, margin leaking
-        through concessions, a lock desk run on email, or a cost that grows faster than volume. Write
-        down your top three before you talk to any vendor, and weight the checklist below toward them.
+        through concessions, a lock desk run on email, or a cost that grows faster than volume.
+        Write down your top three before you talk to any vendor, and weight the checklist below
+        toward them.
       </p>
       <p>
         New to the category? Start with{" "}
@@ -118,6 +120,12 @@ export default function ChoosingAPricingEnginePage() {
           </ul>
         </section>
       ))}
+
+      <GuideShot shot="priceALoanTrayPanel">
+        <strong>Ask every vendor to show its work.</strong> In Ratesboard every price opens to its
+        breakdown: base price, each adjustment, the margin and the rate sheet it came from. Sample
+        data.
+      </GuideShot>
 
       <h2>Run a side by side pricing test</h2>
       <p>A demo shows the best case. A pricing test on your own loans shows the real one.</p>
